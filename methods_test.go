@@ -110,11 +110,18 @@ func ExampleMapSet_UnionWith() {
 	// Output: map[a:0 b:2 c:3]
 }
 
-func TestSymmetricDifference(t *testing.T) {
-	for range Set("a", "b").SymmetricDifference(Set("c")) {
+func TestDifference(t *testing.T) {
+	s := Set("a", "b")
+	for range s.Difference(Set("c")) {
 		break
 	}
-	for range Set("a").SymmetricDifference(Set("a", "b")) {
+	for range s.SymmetricDifference(Set("c")) {
+		break
+	}
+	for range Set("a").SymmetricDifference(s) {
+		break
+	}
+	for range s.SymmetricDifference(s) {
 		break
 	}
 }

@@ -22,11 +22,7 @@ So `iterset` is built around generic maps with `any` value type. Inspired by [Py
 * Slice iterators retain ordering.
 * Iterators are lazily evaluated, inherently supporting early exits.
 
-## Roadmap
-[golang.org/x/exp/collection/set](https://github.com/golang/go/issues/69230) is accepted (`map[E]struct{}`).
-[container/mapset](https://github.com/golang/go/issues/77052) is still a proposal.
-
-`iterset` mirrors that vocabulary where compatible, while keeping:
+[collection/set](https://pkg.go.dev/golang.org/x/exp/collection/set) is accepted and published (`map[E]struct{}`). `iterset` provides a compatible interface where possible, while keeping:
 * `map[K]V` with any value type (no copy)
 * `iter.Seq` as first-class input to set algebra (lazy evaluation)
 

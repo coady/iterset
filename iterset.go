@@ -94,13 +94,22 @@ func intersectionWith[K comparable, V1, V2 any](m MapSet[K, V1], keys MapSet[K, 
 
 func (m MapSet[K, V]) difference(keys iter.Seq[K]) iter.Seq2[K, V] {
 	s := m.intersectionSet(keys)
-	switch len(s) {
-	case 0:
+	if len(s) == 0 {
 		return maps.All(m)
-	case len(m):
-		return func(func(K, V) bool) {}
 	}
-	return m.filter(s.Missing)
+	return func(yield func(K, V) bool) {
+		left := len(m) - len(s)
+		for key, value := range m {
+			if left == 0 {
+				return
+			} else if !s.Contains(key) {
+				left -= 1
+				if !yield(key, value) {
+					return
+				}
+			}
+		}
+	}
 }
 
 func (m MapSet[K, V]) differenceWith(keys iter.Seq[K]) {
@@ -237,12 +246,15 @@ func (m MapSet[K, V]) symmetricDifference(keys iter.Seq[K]) iter.Seq[K] {
 				return
 			}
 		}
-		if len(m) == len(s) {
-			return
-		}
+		left := len(m) - len(s)
 		for key := range m {
-			if !s.Contains(key) && !yield(key) {
+			if left == 0 {
 				return
+			} else if !s.Contains(key) {
+				left -= 1
+				if !yield(key) {
+					return
+				}
 			}
 		}
 	}

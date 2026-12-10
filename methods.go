@@ -210,17 +210,20 @@ func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | MapSet[K, V]](keys S) 
 		it = m.symmetricDifference(keys)
 	case MapSet[K, V]:
 		it = func(yield func(K) bool) {
-			both := 0
+			right := len(keys)
 			for key := range m {
 				if keys.Contains(key) {
-					both += 1
+					right -= 1
 				} else if !yield(key) {
 					return
 				}
 			}
-			if both < len(keys) {
-				for key := range keys {
-					if !m.Contains(key) && !yield(key) {
+			for key := range keys {
+				if right == 0 {
+					return
+				} else if !m.Contains(key) {
+					right -= 1
+					if !yield(key) {
 						return
 					}
 				}
