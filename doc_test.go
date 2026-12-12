@@ -53,7 +53,7 @@ func Example_intersection() {
 	}
 
 	// A typical `mapset` would copy `data`, and have no impact on readability.
-	s := Collect(maps.Keys(data), struct{}{})
+	s := Collect(maps.Keys(data))
 	for _, key := range keys {
 		if s.Contains(key) {
 			fmt.Println(key, data[key])
@@ -268,6 +268,23 @@ func ExampleCast() {
 	// Output: map[a:false]
 }
 
+func ExampleCollectDefault() {
+	k := slices.Values([]string{"b", "a", "b"})
+	fmt.Println(CollectDefault(k, true))
+	// Output: map[a:true b:true]
+}
+
+func ExampleCollect() {
+	k := slices.Values([]string{"b", "a", "b"})
+	fmt.Println(Collect(k))
+	// Output: map[a:{} b:{}]
+}
+
+func ExampleOf() {
+	fmt.Println(Of("b", "a", "b"))
+	// Output: map[a:{} b:{}]
+}
+
 func ExampleUnique() {
 	k := slices.Values([]string{"b", "a", "b"})
 	fmt.Println(slices.Collect(Unique(k)))
@@ -303,17 +320,6 @@ func ExampleCompactBy() {
 	// b [B b]
 	// a [A a]
 	// b [b]
-}
-
-func ExampleCollect() {
-	k := slices.Values([]string{"b", "a", "b"})
-	fmt.Println(Collect(k, true))
-	// Output: map[a:true b:true]
-}
-
-func ExampleOf() {
-	fmt.Println(Of("b", "a", "b"))
-	// Output: map[a:{} b:{}]
 }
 
 func ExampleIndex() {

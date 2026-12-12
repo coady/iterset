@@ -15,7 +15,7 @@ There are many `mapset` implementations available, but they restrict the values 
 
 Even when sets are built-in, they realistically are a secondary type. It is common to retain data in maps and slices, calling set operations on the elements, and retaining ordering of slices.
 
-So `iterset` is built around generic maps with `any` value type. Inspired by [Python sets](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset), its methods support iterators. This integrates well with functions in [maps](https://pkg.go.dev/maps) and [slices](https://pkg.go.dev/slices), and addresses the typical `mapset` issues.
+So `iterset` is built around generic maps with `any` value type, so legacy `map[K]bool` code can migrate without rewriting values to `struct{}`. Inspired by [Python sets](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset), its methods support iterators. This integrates well with functions in [maps](https://pkg.go.dev/maps) and [slices](https://pkg.go.dev/slices), and addresses the typical `mapset` issues.
 * Maps can be casted instead of copied.
 * Map values are kept without affecting set operations.
 * Slices can be iterated using `slices.Values` without copying.
@@ -34,7 +34,7 @@ So `iterset` is built around generic maps with `any` value type. Inspired by [Py
 ### Constructors
 There are constructors for all common use cases.
 * `Cast` a map
-* `Collect` with default value
+* `Collect{Default}` with default value
 * `Of` from variadic args
 * `Unique{By}` iterates keys in order
 * `Compact{By}` iterates consecutive grouped keys

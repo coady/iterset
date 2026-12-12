@@ -284,17 +284,25 @@ func Cast[K comparable, V any](m map[K]V) MapSet[K, V] {
 	return m
 }
 
-// Collect returns unique keys with a default value.
-// Equivalent to [Of] when value is `struct{}{}`.
+// CollectDefault returns unique keys with a default value.
+// Equivalent to [Collect] when value is `struct{}{}`.
 //
 // Related:
 //   - [maps.Collect] for an iter.Seq2
-func Collect[K comparable, V any](keys iter.Seq[K], value V) MapSet[K, V] {
+func CollectDefault[K comparable, V any](keys iter.Seq[K], value V) MapSet[K, V] {
 	m := MapSet[K, V]{}
 	for key := range keys {
 		m[key] = value
 	}
 	return m
+}
+
+// Collect returns unique keys with an empty struct value.
+//
+// Related:
+//   - [CollectDefault] for a different value type
+func Collect[K comparable](keys iter.Seq[K]) Set[K] {
+	return CollectDefault(keys, struct{}{})
 }
 
 // Of returns unique keys with an empty struct value.
