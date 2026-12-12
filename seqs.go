@@ -81,7 +81,7 @@ func zip[K comparable, S iterable[K]](keys iter.Seq[K], seq S) iter.Seq2[K, zipS
 //   - time: O(k)
 //   - space: O(k)
 func Equal[K comparable, S iter.Seq[K] | []K](keys iter.Seq[K], seq S) bool {
-	sets := [3]MapSet[K, struct{}]{sized[K, struct{}, K](seq), sized[K, struct{}, K](seq), {}}
+	sets := [3]Set[K]{sized[K, struct{}, K](seq), sized[K, struct{}, K](seq), {}}
 	for key, source := range zip(keys, seq) {
 		if !source.empty {
 			sets[source.index].add(key)
@@ -237,7 +237,7 @@ func Difference[K comparable, S iter.Seq[K] | []K](keys iter.Seq[K], seq S) iter
 //   - space: O(k)
 func Unique[K comparable](keys iter.Seq[K]) iter.Seq[K] {
 	return func(yield func(K) bool) {
-		s := Set[K]()
+		s := Set[K]{}
 		for key := range keys {
 			if s.Insert(key) && !yield(key) {
 				return

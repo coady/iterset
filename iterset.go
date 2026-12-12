@@ -20,13 +20,16 @@ func allFunc[V any](seq iter.Seq[V], f func(V) bool) bool {
 // Set operations are key based; values are retained but otherwise ignored.
 type MapSet[K comparable, V any] map[K]V
 
+// Set is a [MapSet] with empty struct values.
+type Set[K comparable] = MapSet[K, struct{}]
+
 func (m MapSet[K, V]) add(key K) {
 	var value V
 	m[key] = value
 }
 
-func (m MapSet[K, V]) intersectionSet(keys iter.Seq[K]) MapSet[K, struct{}] {
-	s := Set[K]()
+func (m MapSet[K, V]) intersectionSet(keys iter.Seq[K]) Set[K] {
+	s := Set[K]{}
 	for key := range keys {
 		if m.Contains(key) {
 			s.add(key)
@@ -52,7 +55,7 @@ func (m MapSet[K, V]) intersectionCount(keys iter.Seq[K]) int {
 }
 
 func (m MapSet[K, V]) equal(keys iter.Seq[K]) bool {
-	s := Set[K]()
+	s := Set[K]{}
 	superset := allFunc(keys, func(key K) bool {
 		s.add(key)
 		return m.Contains(key)
@@ -237,7 +240,7 @@ func (m MapSet[K, V]) symmetricDifference(keys iter.Seq[K]) iter.Seq[K] {
 	if len(m) == 0 {
 		return keys
 	}
-	s := Set[K]()
+	s := Set[K]{}
 	return func(yield func(K) bool) {
 		for key := range keys {
 			if m.Contains(key) {
@@ -261,7 +264,7 @@ func (m MapSet[K, V]) symmetricDifference(keys iter.Seq[K]) iter.Seq[K] {
 }
 
 func (m MapSet[K, V]) overlap(keys iter.Seq[K]) (int, int, int) {
-	inter, diff := Set[K](), Set[K]()
+	inter, diff := Set[K]{}, Set[K]{}
 	for key := range keys {
 		if m.Contains(key) {
 			inter.add(key)
@@ -282,7 +285,7 @@ func Cast[K comparable, V any](m map[K]V) MapSet[K, V] {
 }
 
 // Collect returns unique keys with a default value.
-// Equivalent to [Set] when value is `struct{}{}`.
+// Equivalent to [Of] when value is `struct{}{}`.
 //
 // Related:
 //   - [maps.Collect] for an iter.Seq2
@@ -294,22 +297,16 @@ func Collect[K comparable, V any](keys iter.Seq[K], value V) MapSet[K, V] {
 	return m
 }
 
-// Set returns unique keys with an empty struct value.
+// Of returns unique keys with an empty struct value.
 //
 // Related:
-//   - [Of] for the same constructor under the standard name
 //   - [Collect] for an iter.Seq
-func Set[K comparable](keys ...K) MapSet[K, struct{}] {
-	s := make(MapSet[K, struct{}], len(keys))
+func Of[K comparable](keys ...K) Set[K] {
+	s := make(Set[K], len(keys))
 	for _, key := range keys {
 		s.add(key)
 	}
 	return s
-}
-
-// Of is an alias for [Set].
-func Of[K comparable](keys ...K) MapSet[K, struct{}] {
-	return Set(keys...)
 }
 
 // Index returns unique keys with their first index position.

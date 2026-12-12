@@ -22,7 +22,7 @@ func Example_difference() {
 	fmt.Println(keys)
 
 	// A typical `mapset` would have minimal impact on readability.
-	s := Set[string]()
+	s := Set[string]{}
 	for _, value := range values {
 		s.Insert(strings.ToLower(value))
 	}
@@ -53,7 +53,7 @@ func Example_intersection() {
 	}
 
 	// A typical `mapset` would copy `data`, and have no impact on readability.
-	s := Set(slices.Collect(maps.Keys(data))...)
+	s := Collect(maps.Keys(data), struct{}{})
 	for _, key := range keys {
 		if s.Contains(key) {
 			fmt.Println(key, data[key])
@@ -96,11 +96,11 @@ func Example_containsAll() {
 
 	// A typical `mapset` would copy both slices, which makes early exits irrelevant.
 	// Or it only solves half the problem.
-	s := Set(left...)
+	s := Of(left...)
 	fmt.Println(!slices.ContainsFunc(right, func(c string) bool { return !s.Contains(c) }))
 
 	// Whereas `iterset` methods have in-lined logic with minimal copying and early exits.
-	fmt.Println(Set(left...).ContainsAll(slices.Values(right)))
+	fmt.Println(Of(left...).ContainsAll(slices.Values(right)))
 	// Output:
 	// false
 	// false
@@ -142,13 +142,13 @@ func Example_unique() {
 }
 
 func ExampleMapSet_Contains() {
-	s := Set("b", "a", "b")
+	s := Of("b", "a", "b")
 	fmt.Println(s.Contains("a"), s.Contains("c"))
 	// Output: true false
 }
 
 func ExampleMapSet_Missing() {
-	s := Set("b", "a", "b")
+	s := Of("b", "a", "b")
 	fmt.Println(slices.DeleteFunc([]string{"a", "c"}, s.Missing))
 	// Output: [a]
 }
@@ -187,7 +187,7 @@ func ExampleSubsetOf() {
 
 func ExampleMapSet_ContainsAll() {
 	k := slices.Values([]string{"b", "a", "b"})
-	fmt.Println(Set("a", "b").ContainsAll(k), Set("a").ContainsAll(k))
+	fmt.Println(Of("a", "b").ContainsAll(k), Of("a").ContainsAll(k))
 	// Output: true false
 }
 
@@ -200,25 +200,25 @@ func ExampleIntersects() {
 }
 
 func ExampleMapSet_Insert() {
-	s := Set("a", "b")
+	s := Of("a", "b")
 	fmt.Println(s.Insert("b"), s.Insert("c"), len(s))
 	// Output: false true 3
 }
 
 func ExampleMapSet_Delete() {
-	s := Set("a", "b")
+	s := Of("a", "b")
 	fmt.Println(s.Delete("b"), s.Delete("c"), len(s))
 	// Output: true false 1
 }
 
 func ExampleMapSet_DeleteFunc() {
-	s := Set("a", "b", "c")
+	s := Of("a", "b", "c")
 	fmt.Println(s.DeleteFunc(func(k string) bool { return k > "a" }), len(s))
 	// Output: true 1
 }
 
 func ExampleMapSet_Toggle() {
-	s := Set("a", "b")
+	s := Of("a", "b")
 	s.Toggle(slices.Values([]string{"b", "b"}), struct{}{})
 	fmt.Println(s)
 	// Output: map[a:{} b:{}]
@@ -253,7 +253,7 @@ func ExampleDifference() {
 
 func ExampleMapSet_ReverseDifference() {
 	k := slices.Values([]string{"b", "c"})
-	fmt.Println(slices.Collect(Set("a", "b").ReverseDifference(k)))
+	fmt.Println(slices.Collect(Of("a", "b").ReverseDifference(k)))
 	// Output: [c]
 }
 
@@ -311,12 +311,9 @@ func ExampleCollect() {
 	// Output: map[a:true b:true]
 }
 
-func ExampleSet() {
-	fmt.Println(Set("b", "a", "b"))
+func ExampleOf() {
 	fmt.Println(Of("b", "a", "b"))
-	// Output:
-	// map[a:{} b:{}]
-	// map[a:{} b:{}]
+	// Output: map[a:{} b:{}]
 }
 
 func ExampleIndex() {

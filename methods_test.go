@@ -11,8 +11,8 @@ import (
 
 func ExampleMapSet_Equal() {
 	k := []string{"b", "a", "b"}
-	fmt.Println(Set("a", "b").Equal(slices.Values(k)), Set("a").Equal(k))
-	fmt.Println(Set("a").Equal([]string{}), Set("a").Equal(Set("a")))
+	fmt.Println(Of("a", "b").Equal(slices.Values(k)), Of("a").Equal(k))
+	fmt.Println(Of("a").Equal([]string{}), Of("a").Equal(Of("a")))
 	// Output:
 	// true false
 	// false true
@@ -20,8 +20,8 @@ func ExampleMapSet_Equal() {
 
 func ExampleMapSet_SubsetOf() {
 	k := []string{"b", "a", "b"}
-	fmt.Println(Set("a").SubsetOf(slices.Values(k)), Set("a", "c").SubsetOf(k))
-	fmt.Println(Set("a").SubsetOf(Set(k...)), Set("a").SubsetOf([]string{}))
+	fmt.Println(Of("a").SubsetOf(slices.Values(k)), Of("a", "c").SubsetOf(k))
+	fmt.Println(Of("a").SubsetOf(Of(k...)), Of("a").SubsetOf([]string{}))
 	// Output:
 	// true false
 	// true false
@@ -29,15 +29,15 @@ func ExampleMapSet_SubsetOf() {
 
 func ExampleMapSet_Intersects() {
 	k := []string{"b", "a", "b"}
-	fmt.Println(Set("c").Intersects(slices.Values(k)), Set("a").Intersects(Set(k...)))
+	fmt.Println(Of("c").Intersects(slices.Values(k)), Of("a").Intersects(Of(k...)))
 	// Output: false true
 }
 
 func ExampleMapSet_IntersectionWith() {
-	s := Set("a", "b", "c")
+	s := Of("a", "b", "c")
 	s.IntersectionWith(slices.Values([]string{"b", "c", "d"}))
 	fmt.Println(s)
-	s.IntersectionWith(Set("a"))
+	s.IntersectionWith(Of("a"))
 	fmt.Println(s)
 	// Output:
 	// map[b:{} c:{}]
@@ -59,28 +59,28 @@ func ExampleMapSet_Intersection() {
 }
 
 func ExampleMapSet_IntersectionCount() {
-	s, k := Set("a", "b"), []string{"b", "c", "d"}
-	fmt.Println(s.IntersectionCount(slices.Values(k)), s.IntersectionCount(Set(k...)))
+	s, k := Of("a", "b"), []string{"b", "c", "d"}
+	fmt.Println(s.IntersectionCount(slices.Values(k)), s.IntersectionCount(Of(k...)))
 	// Output: 1 1
 }
 
 func ExampleMapSet_Difference() {
-	s := Set("a", "b")
+	s := Of("a", "b")
 	k := []string{"b", "c"}
 	fmt.Println(maps.Collect(s.Difference(slices.Values(k))))
-	fmt.Println(maps.Collect(s.Difference(Set(k...))), maps.Collect(s.Difference(Set[string]())))
+	fmt.Println(maps.Collect(s.Difference(Of(k...))), maps.Collect(s.Difference(Set[string]{})))
 	// Output:
 	// map[a:{}]
 	// map[a:{}] map[a:{} b:{}]
 }
 
 func ExampleMapSet_DifferenceWith() {
-	s := Set("a", "b", "c")
+	s := Of("a", "b", "c")
 	s.DifferenceWith(slices.Values([]string{"c", "d"}))
 	fmt.Println(s)
-	s.DifferenceWith(Set("b", "c"))
+	s.DifferenceWith(Of("b", "c"))
 	fmt.Println(s)
-	s.DifferenceWith(Set("a", "b"))
+	s.DifferenceWith(Of("a", "b"))
 	fmt.Println(s)
 	// Output:
 	// map[a:{} b:{}]
@@ -90,8 +90,8 @@ func ExampleMapSet_DifferenceWith() {
 
 func ExampleMapSet_SymmetricDifference() {
 	k := []string{"b", "c"}
-	fmt.Println(slices.Collect(Set("a", "b").SymmetricDifference(slices.Values(k))))
-	fmt.Println(Set("a").Equal(Set("b").SymmetricDifference(Set("a", "b"))))
+	fmt.Println(slices.Collect(Of("a", "b").SymmetricDifference(slices.Values(k))))
+	fmt.Println(Of("a").Equal(Of("b").SymmetricDifference(Of("a", "b"))))
 	// Output:
 	// [c a]
 	// true
@@ -111,14 +111,14 @@ func ExampleMapSet_UnionWith() {
 }
 
 func TestDifference(t *testing.T) {
-	s := Set("a", "b")
-	for range s.Difference(Set("c")) {
+	s := Of("a", "b")
+	for range s.Difference(Of("c")) {
 		break
 	}
-	for range s.SymmetricDifference(Set("c")) {
+	for range s.SymmetricDifference(Of("c")) {
 		break
 	}
-	for range Set("a").SymmetricDifference(s) {
+	for range Of("a").SymmetricDifference(s) {
 		break
 	}
 	for range s.SymmetricDifference(s) {
@@ -127,9 +127,9 @@ func TestDifference(t *testing.T) {
 }
 
 func ExampleMapSet_Overlap() {
-	s, k := Set("a", "b", "c"), []string{"b", "c", "d"}
+	s, k := Of("a", "b", "c"), []string{"b", "c", "d"}
 	fmt.Println(s.Overlap(slices.Values(k)))
-	fmt.Println(s.Overlap(Set(k...)))
+	fmt.Println(s.Overlap(Of(k...)))
 	// Output:
 	// 1 2 1
 	// 1 2 1

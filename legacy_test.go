@@ -10,24 +10,24 @@ import (
 
 func ExampleMapSet_Equal() {
 	k := slices.Values([]string{"b", "a", "b"})
-	fmt.Println(Set("a", "b").Equal(k), Set("a").Equal(k))
+	fmt.Println(Of("a", "b").Equal(k), Of("a").Equal(k))
 	// Output: true false
 }
 
 func ExampleMapSet_SubsetOf() {
 	k := slices.Values([]string{"b", "a", "b"})
-	fmt.Println(Set("a").SubsetOf(k), Set("a", "c").SubsetOf(k))
+	fmt.Println(Of("a").SubsetOf(k), Of("a", "c").SubsetOf(k))
 	// Output: true false
 }
 
 func ExampleMapSet_Intersects() {
 	k := slices.Values([]string{"b", "a", "b"})
-	fmt.Println(Set("c").Intersects(k), Set("a").Intersects(k))
+	fmt.Println(Of("c").Intersects(k), Of("a").Intersects(k))
 	// Output: false true
 }
 
 func ExampleMapSet_IntersectionWith() {
-	s := Set("a", "b", "c")
+	s := Of("a", "b", "c")
 	s.IntersectionWith(slices.Values([]string{"b", "c", "d"}))
 	fmt.Println(s)
 	// Output: map[b:{} c:{}]
@@ -43,19 +43,19 @@ func ExampleMapSet_Intersection() {
 }
 
 func ExampleMapSet_IntersectionCount() {
-	s, k := Set("a", "b"), Set("b", "c", "d")
+	s, k := Of("a", "b"), Of("b", "c", "d")
 	fmt.Println(s.IntersectionCount(maps.Keys(k)))
 	// Output: 1
 }
 
 func ExampleMapSet_Difference() {
 	k := slices.Values([]string{"b", "c"})
-	fmt.Println(maps.Collect(Set("a", "b").Difference(k)))
+	fmt.Println(maps.Collect(Of("a", "b").Difference(k)))
 	// Output: map[a:{}]
 }
 
 func ExampleMapSet_DifferenceWith() {
-	s := Set("a", "b")
+	s := Of("a", "b")
 	s.DifferenceWith(slices.Values([]string{"b", "c"}))
 	fmt.Println(s)
 	// Output: map[a:{}]
@@ -63,7 +63,7 @@ func ExampleMapSet_DifferenceWith() {
 
 func ExampleMapSet_SymmetricDifference() {
 	k := slices.Values([]string{"b", "c"})
-	fmt.Println(slices.Collect(Set("a", "b").SymmetricDifference(k)))
+	fmt.Println(slices.Collect(Of("a", "b").SymmetricDifference(k)))
 	// Output: [c a]
 }
 
@@ -81,7 +81,7 @@ func ExampleMapSet_UnionWith() {
 }
 
 func ExampleMapSet_Overlap() {
-	s, k := Set("a", "b", "c"), []string{"b", "c", "d"}
+	s, k := Of("a", "b", "c"), []string{"b", "c", "d"}
 	fmt.Println(s.Overlap(slices.Values(k)))
 	// Output: 1 2 1
 }

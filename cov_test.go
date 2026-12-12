@@ -23,19 +23,19 @@ func TestBreak(t *testing.T) {
 	for range CompactBy(k, strings.TrimSpace) {
 		break
 	}
-	for range Set("a").Intersection(k) {
+	for range Of("a").Intersection(k) {
 		break
 	}
-	for range Set("a", "b").Difference(k) {
+	for range Of("a", "b").Difference(k) {
 		break
 	}
-	for range Set("b").Difference(k) {
+	for range Of("b").Difference(k) {
 		break
 	}
-	for range Set("b").SymmetricDifference(k) {
+	for range Of("b").SymmetricDifference(k) {
 		break
 	}
-	for c := range Set("b").SymmetricDifference(k) {
+	for c := range Of("b").SymmetricDifference(k) {
 		if c == "b" {
 			break
 		}
@@ -53,6 +53,9 @@ func TestBreak(t *testing.T) {
 		break
 	}
 	for range GoIter(context.Background(), slices.Values([]string{"", ""}), 0) {
+		break
+	}
+	for range Of("a").filter(func(string) bool { return true }) {
 		break
 	}
 }
@@ -97,7 +100,7 @@ func TestEmpty(t *testing.T) {
 	m.Delete("")
 	m.DifferenceWith(slices.Values([]string{""}))
 	k := slices.Values([]string{})
-	Set("").IntersectionWith(k)
+	Of("").IntersectionWith(k)
 	m.IntersectionCount(k)
 }
 
@@ -116,6 +119,6 @@ func TestMulti(t *testing.T) {
 	assertMulti(t, Keys(UniqueBy(k, strings.ToLower)))
 	assertMulti(t, Keys(Compact(k)))
 	assertMulti(t, Keys(CompactBy(k, strings.ToLower)))
-	assertMulti(t, Keys(Set("b").Difference(k)))
-	assertMulti(t, Set("b").SymmetricDifference(k))
+	assertMulti(t, Keys(Of("b").Difference(k)))
+	assertMulti(t, Of("b").SymmetricDifference(k))
 }

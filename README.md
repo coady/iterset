@@ -13,7 +13,7 @@ There are many `mapset` implementations available, but they restrict the values 
 * Slice ordering is lost.
 * Copying effectively means no early exits, e.g., in a subset check.
 
-Since sets are not built-in, they realistically will always be a secondary type. Even in languages with built-in sets, it is common to call set operations on keys while still keeping data in a map, and common to want to retain ordering.
+Even when sets are built-in, they realistically are a secondary type. It is common to retain data in maps and slices, calling set operations on the elements, and retaining ordering of slices.
 
 So `iterset` is built around generic maps with `any` value type. Inspired by [Python sets](https://docs.python.org/3/library/stdtypes.html#set-types-set-frozenset), its methods support iterators. This integrates well with functions in [maps](https://pkg.go.dev/maps) and [slices](https://pkg.go.dev/slices), and addresses the typical `mapset` issues.
 * Maps can be casted instead of copied.
@@ -27,13 +27,17 @@ So `iterset` is built around generic maps with `any` value type. Inspired by [Py
 * `iter.Seq` as first-class input to set algebra (lazy evaluation)
 
 ## Usage
+### Types
+* `MapSet` with `any` value
+* `Set` alias with `struct{}` value
+
 ### Constructors
 There are constructors for all common use cases.
 * `Cast` a map
+* `Collect` with default value
+* `Of` from variadic args
 * `Unique{By}` iterates keys in order
 * `Compact{By}` iterates consecutive grouped keys
-* `Collect` with default value
-* `Set` / `Of` from variadic args
 * `Index` retains original position
 * `Count` stores key counts
 * `IndexBy` stores values by key function
