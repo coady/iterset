@@ -186,9 +186,9 @@ func BenchmarkMapSet_ReverseDifference(b *testing.B) {
 
 func BenchmarkMapSet_SymmetricDifference(b *testing.B) {
 	s, k := setup(b)
+	seq := maps.All(Collect(k))
 	for b.Loop() {
-		for range s.SymmetricDifference(k) {
-		}
+		s.SymmetricDifference(seq)
 	}
 }
 

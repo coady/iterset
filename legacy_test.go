@@ -62,9 +62,9 @@ func ExampleMapSet_DifferenceWith() {
 }
 
 func ExampleMapSet_SymmetricDifference() {
-	k := slices.Values([]string{"b", "c"})
-	fmt.Println(slices.Collect(Of("a", "b").SymmetricDifference(k)))
-	// Output: [c a]
+	s := Of("a", "b")
+	fmt.Println(s.SymmetricDifference(maps.All(Of("b", "c"))))
+	// Output: map[a:{} c:{}]
 }
 
 func ExampleMapSet_Union() {

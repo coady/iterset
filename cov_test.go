@@ -32,14 +32,6 @@ func TestBreak(t *testing.T) {
 	for range Of("b").Difference(k) {
 		break
 	}
-	for range Of("b").SymmetricDifference(k) {
-		break
-	}
-	for c := range Of("b").SymmetricDifference(k) {
-		if c == "b" {
-			break
-		}
-	}
 	for range SortedUnion(k, slices.Values([]string{})) {
 		break
 	}
@@ -63,9 +55,6 @@ func TestBreak(t *testing.T) {
 func TestExit(t *testing.T) {
 	k := slices.Values([]string{"a", "A"})
 	for c := range Index(k).Difference(k) {
-		t.Errorf("should be empty: %s", c)
-	}
-	for c := range Index(k).SymmetricDifference(k) {
 		t.Errorf("should be empty: %s", c)
 	}
 	if SubsetOf(slices.Values([]string{"b"}), k) {
@@ -94,9 +83,6 @@ func TestEmpty(t *testing.T) {
 	for range m.ReverseDifference(maps.Keys(m)) {
 		t.Error("should be empty")
 	}
-	for range m.SymmetricDifference(maps.Keys(m)) {
-		t.Error("should be empty")
-	}
 	m.Delete("")
 	m.DifferenceWith(slices.Values([]string{""}))
 	k := slices.Values([]string{})
@@ -120,5 +106,4 @@ func TestMulti(t *testing.T) {
 	assertMulti(t, Keys(Compact(k)))
 	assertMulti(t, Keys(CompactBy(k, strings.ToLower)))
 	assertMulti(t, Keys(Of("b").Difference(k)))
-	assertMulti(t, Of("b").SymmetricDifference(k))
 }

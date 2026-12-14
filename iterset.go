@@ -191,12 +191,6 @@ func (m MapSet[K, V]) DeleteFunc(del func(K) bool) bool {
 	return len(m) < size
 }
 
-func (m MapSet[K, V]) toggle(key K, value V) {
-	if !m.Delete(key) {
-		m[key] = value
-	}
-}
-
 // Toggle removes present keys and inserts missing keys with value.
 // Duplicate keys in the sequence are applied in order.
 //
@@ -204,7 +198,9 @@ func (m MapSet[K, V]) toggle(key K, value V) {
 //   - [MapSet.SymmetricDifferenceWith] for a map
 func (m MapSet[K, V]) Toggle(keys iter.Seq[K], value V) {
 	for key := range keys {
-		m.toggle(key, value)
+		if !m.Delete(key) {
+			m[key] = value
+		}
 	}
 }
 
@@ -218,7 +214,9 @@ func (m MapSet[K, V]) Toggle(keys iter.Seq[K], value V) {
 //   - time: O(k)
 func (m MapSet[K, V]) SymmetricDifferenceWith(keys MapSet[K, V]) {
 	for key, value := range keys {
-		m.toggle(key, value)
+		if !m.Delete(key) {
+			m[key] = value
+		}
 	}
 }
 
@@ -233,33 +231,6 @@ func (m MapSet[K, V]) ReverseDifference(keys iter.Seq[K]) iter.Seq[K] {
 	}
 	return func(yield func(K) bool) {
 		keys(func(key K) bool { return m.Contains(key) || yield(key) })
-	}
-}
-
-func (m MapSet[K, V]) symmetricDifference(keys iter.Seq[K]) iter.Seq[K] {
-	if len(m) == 0 {
-		return keys
-	}
-	s := Set[K]{}
-	return func(yield func(K) bool) {
-		for key := range keys {
-			if m.Contains(key) {
-				s.add(key)
-			} else if !yield(key) {
-				return
-			}
-		}
-		left := len(m) - len(s)
-		for key := range m {
-			if left == 0 {
-				return
-			} else if !s.Contains(key) {
-				left -= 1
-				if !yield(key) {
-					return
-				}
-			}
-		}
 	}
 }
 

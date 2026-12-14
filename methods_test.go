@@ -89,12 +89,12 @@ func ExampleMapSet_DifferenceWith() {
 }
 
 func ExampleMapSet_SymmetricDifference() {
-	k := []string{"b", "c"}
-	fmt.Println(slices.Collect(Of("a", "b").SymmetricDifference(slices.Values(k))))
-	fmt.Println(Of("a").Equal(Of("b").SymmetricDifference(Of("a", "b"))))
+	s := Of("a", "b")
+	fmt.Println(s.SymmetricDifference(Of("b", "c")))
+	fmt.Println(s.SymmetricDifference(maps.All(Of("b", "c"))))
 	// Output:
-	// [c a]
-	// true
+	// map[a:{} c:{}]
+	// map[a:{} c:{}]
 }
 
 func ExampleMapSet_Union() {
@@ -115,14 +115,8 @@ func TestDifference(t *testing.T) {
 	for range s.Difference(Of("c")) {
 		break
 	}
-	for range s.SymmetricDifference(Of("c")) {
-		break
-	}
-	for range Of("a").SymmetricDifference(s) {
-		break
-	}
-	for range s.SymmetricDifference(s) {
-		break
+	if s.SymmetricDifference(Set[string](nil)) == nil {
+		t.Error("should not be nil")
 	}
 }
 

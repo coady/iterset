@@ -110,9 +110,11 @@ func (m MapSet[K, V]) DifferenceWith(keys iter.Seq[K]) {
 //
 // Performance:
 //   - time: O(m+k)
-//   - space: O(min(m, k))
-func (m MapSet[K, V]) SymmetricDifference(keys iter.Seq[K]) iter.Seq[K] {
-	return m.symmetricDifference(keys)
+//   - space: O(m+k)
+func (m MapSet[K, V]) SymmetricDifference(seq iter.Seq2[K, V]) MapSet[K, V] {
+	s := Cast(maps.Collect(seq))
+	s.SymmetricDifferenceWith(m)
+	return s
 }
 
 // Union merges keys with inserts.

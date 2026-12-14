@@ -203,34 +203,19 @@ func (m MapSet[K, V]) DifferenceWith[S iter.Seq[K] | MapSet[K, V]](keys S) {
 //
 // Performance:
 //   - time: O(m+k)
-//   - space: O(min(m, k)) if seq
-func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | MapSet[K, V]](keys S) (it iter.Seq[K]) {
+//   - space: O(m+k)
+func (m MapSet[K, V]) SymmetricDifference[S iter.Seq2[K, V] | MapSet[K, V]](keys S) (s MapSet[K, V]) {
 	switch keys := any(keys).(type) {
-	case iter.Seq[K]:
-		it = m.symmetricDifference(keys)
+	case iter.Seq2[K, V]:
+		s = maps.Collect(keys)
 	case MapSet[K, V]:
-		it = func(yield func(K) bool) {
-			right := len(keys)
-			for key := range m {
-				if keys.Contains(key) {
-					right -= 1
-				} else if !yield(key) {
-					return
-				}
-			}
-			for key := range keys {
-				if right == 0 {
-					return
-				} else if !m.Contains(key) {
-					right -= 1
-					if !yield(key) {
-						return
-					}
-				}
-			}
+		if len(keys) == 0 {
+			return maps.Clone(m)
 		}
+		s = maps.Clone(keys)
 	}
-	return it
+	s.SymmetricDifferenceWith(m)
+	return s
 }
 
 // Union merges keys with inserts.
