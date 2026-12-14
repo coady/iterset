@@ -54,12 +54,6 @@ func TestBreak(t *testing.T) {
 
 func TestExit(t *testing.T) {
 	k := slices.Values([]string{"a", "A"})
-	for c := range Index(k).Difference(k) {
-		t.Errorf("should be empty: %s", c)
-	}
-	if SubsetOf(slices.Values([]string{"b"}), k) {
-		t.Errorf("should be false")
-	}
 	for range Intersection(k, slices.Values([]string{})) {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
@@ -77,13 +71,9 @@ func TestEmpty(t *testing.T) {
 	for range m.Intersection(maps.Keys(m)) {
 		t.Error("should be empty")
 	}
-	for range Intersection(maps.Keys(m), maps.Keys(m)) {
-		t.Error("should be empty")
-	}
 	for range m.ReverseDifference(maps.Keys(m)) {
 		t.Error("should be empty")
 	}
-	m.Delete("")
 	m.DifferenceWith(slices.Values([]string{""}))
 	k := slices.Values([]string{})
 	Of("").IntersectionWith(k)

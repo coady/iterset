@@ -124,6 +124,16 @@ func Example_unique() {
 	fmt.Println(keys)
 
 	// A typical `mapset` would either have no impact on readability, or lose ordering.
+	s := Set[string]{}
+	keys = []string{}
+	for _, c := range values {
+		if !s.Contains(c) {
+			keys = append(keys, c)
+		}
+		s.Insert(c)
+	}
+	fmt.Println(keys)
+
 	// Whereas `iterset` has this built-in with lazy iteration.
 	for c := range Unique(slices.Values(values)) {
 		fmt.Println(c)
@@ -134,6 +144,7 @@ func Example_unique() {
 	fmt.Println(idx)
 	fmt.Println(Sorted(idx)) // keys sorted by value
 	// Output:
+	// [a b]
 	// [a b]
 	// a
 	// b
