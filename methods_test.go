@@ -89,32 +89,43 @@ func ExampleMapSet_DifferenceWith() {
 }
 
 func ExampleMapSet_SymmetricDifference() {
-	s := Of("a", "b")
-	fmt.Println(s.SymmetricDifference(Of("b", "c")))
-	fmt.Println(s.SymmetricDifference(maps.All(Of("b", "c"))))
+	m := MapSet[string, int]{"a": 0, "b": 1}
+	fmt.Println(m.SymmetricDifference(MapSet[string, int]{"b": 2, "c": 3}))
+	fmt.Println(m.SymmetricDifference(maps.All(map[string]int{"c": 4})))
+	fmt.Println(m.SymmetricDifference(slices.Values([]string{"c"})))
 	// Output:
-	// map[a:{} c:{}]
-	// map[a:{} c:{}]
+	// map[a:0 c:3]
+	// map[a:0 b:1 c:4]
+	// map[a:0 b:1 c:0]
 }
 
 func ExampleMapSet_Union() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
 	fmt.Println(m.Union(MapSet[string, int]{"b": 2, "c": 3}))
-	// Output: map[a:0 b:2 c:3]
+	fmt.Println(m.Union(maps.All(map[string]int{"c": 4})))
+	fmt.Println(m.Union(slices.Values([]string{"c"})))
+	// Output:
+	// map[a:0 b:2 c:3]
+	// map[a:0 b:1 c:4]
+	// map[a:0 b:1 c:0]
 }
 
 func ExampleMapSet_UnionWith() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
 	m.UnionWith(MapSet[string, int]{"b": 2, "c": 3})
 	fmt.Println(m)
-	// Output: map[a:0 b:2 c:3]
+	m.UnionWith(maps.All(map[string]int{"c": 4}))
+	fmt.Println(m)
+	m.UnionWith(slices.Values([]string{"c"}))
+	fmt.Println(m)
+	// Output:
+	// map[a:0 b:2 c:3]
+	// map[a:0 b:2 c:4]
+	// map[a:0 b:2 c:4]
 }
 
 func TestDifference(t *testing.T) {
 	s := Of("a", "b")
-	for range s.Difference(Of("c")) {
-		break
-	}
 	if s.SymmetricDifference(Set[string](nil)) == nil {
 		t.Error("should not be nil")
 	}

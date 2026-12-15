@@ -204,8 +204,11 @@ func (m MapSet[K, V]) DifferenceWith[S iter.Seq[K] | MapSet[K, V]](keys S) {
 // Performance:
 //   - time: O(m+k)
 //   - space: O(m+k)
-func (m MapSet[K, V]) SymmetricDifference[S iter.Seq2[K, V] | MapSet[K, V]](keys S) (s MapSet[K, V]) {
+func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | iter.Seq2[K, V] | MapSet[K, V]](keys S) (s MapSet[K, V]) {
 	switch keys := any(keys).(type) {
+	case iter.Seq[K]:
+		var value V
+		s = CollectDefault(keys, value)
 	case iter.Seq2[K, V]:
 		s = maps.Collect(keys)
 	case MapSet[K, V]:
@@ -228,7 +231,7 @@ func (m MapSet[K, V]) SymmetricDifference[S iter.Seq2[K, V] | MapSet[K, V]](keys
 // Performance:
 //   - time: Θ(m+k)
 //   - space: Ω(max(m, k))..O(m+k)
-func (m MapSet[K, V]) Union[S iter.Seq2[K, V] | MapSet[K, V]](keys S) MapSet[K, V] {
+func (m MapSet[K, V]) Union[S iter.Seq[K] | iter.Seq2[K, V] | MapSet[K, V]](keys S) MapSet[K, V] {
 	m = maps.Clone(m)
 	if m == nil {
 		m = map[K]V{}
@@ -247,8 +250,12 @@ func (m MapSet[K, V]) Union[S iter.Seq2[K, V] | MapSet[K, V]](keys S) MapSet[K, 
 //
 // Performance:
 //   - time: O(k)
-func (m MapSet[K, V]) UnionWith[S iter.Seq2[K, V] | MapSet[K, V]](keys S) {
+func (m MapSet[K, V]) UnionWith[S iter.Seq[K] | iter.Seq2[K, V] | MapSet[K, V]](keys S) {
 	switch keys := any(keys).(type) {
+	case iter.Seq[K]:
+		for key := range keys {
+			m.Insert(key)
+		}
 	case iter.Seq2[K, V]:
 		maps.Insert(m, keys)
 	case MapSet[K, V]:
