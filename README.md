@@ -85,6 +85,7 @@ Some operations are also functions, to avoid making unnecessary maps. Note there
 Includes general sequence utilities which complement the set operations. These are subject to change as [iter patterns](https://github.com/golang/go/issues/61898) progress.
 * `IsEmpty`
 * `Size`
+* `Seq`
 * `Keys`
 * `Sorted`
 * `Min`

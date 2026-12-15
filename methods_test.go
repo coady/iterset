@@ -35,7 +35,7 @@ func ExampleMapSet_Intersects() {
 
 func ExampleMapSet_IntersectionWith() {
 	s := Of("a", "b", "c")
-	s.IntersectionWith(slices.Values([]string{"b", "c", "d"}))
+	s.IntersectionWith(Seq("b", "c", "d"))
 	fmt.Println(s)
 	s.IntersectionWith(Of("a"))
 	fmt.Println(s)
@@ -46,7 +46,7 @@ func ExampleMapSet_IntersectionWith() {
 
 func ExampleMapSet_Intersection() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
-	s := slices.Values([]string{"b", "c", "d"})
+	s := Seq("b", "c", "d")
 	for key, value := range m.Intersection(s) {
 		fmt.Println(key, value)
 	}
@@ -76,7 +76,7 @@ func ExampleMapSet_Difference() {
 
 func ExampleMapSet_DifferenceWith() {
 	s := Of("a", "b", "c")
-	s.DifferenceWith(slices.Values([]string{"c", "d"}))
+	s.DifferenceWith(Seq("c", "d"))
 	fmt.Println(s)
 	s.DifferenceWith(Of("b", "c"))
 	fmt.Println(s)
@@ -92,7 +92,7 @@ func ExampleMapSet_SymmetricDifference() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
 	fmt.Println(m.SymmetricDifference(MapSet[string, int]{"b": 2, "c": 3}))
 	fmt.Println(m.SymmetricDifference(maps.All(map[string]int{"c": 4})))
-	fmt.Println(m.SymmetricDifference(slices.Values([]string{"c"})))
+	fmt.Println(m.SymmetricDifference(Seq("c")))
 	// Output:
 	// map[a:0 c:3]
 	// map[a:0 b:1 c:4]
@@ -103,7 +103,7 @@ func ExampleMapSet_Union() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
 	fmt.Println(m.Union(MapSet[string, int]{"b": 2, "c": 3}))
 	fmt.Println(m.Union(maps.All(map[string]int{"c": 4})))
-	fmt.Println(m.Union(slices.Values([]string{"c"})))
+	fmt.Println(m.Union(Seq("c")))
 	// Output:
 	// map[a:0 b:2 c:3]
 	// map[a:0 b:1 c:4]
@@ -116,7 +116,7 @@ func ExampleMapSet_UnionWith() {
 	fmt.Println(m)
 	m.UnionWith(maps.All(map[string]int{"c": 4}))
 	fmt.Println(m)
-	m.UnionWith(slices.Values([]string{"c"}))
+	m.UnionWith(Seq("c"))
 	fmt.Println(m)
 	// Output:
 	// map[a:0 b:2 c:3]

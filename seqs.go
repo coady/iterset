@@ -388,6 +388,11 @@ func Size[V any](seq iter.Seq[V]) int {
 	return count
 }
 
+// Seq returns a sequence from variadic values.
+func Seq[V any](values ...V) iter.Seq[V] {
+	return slices.Values(values)
+}
+
 // Keys returns the keys from a sequence of pairs.
 //
 // Related:

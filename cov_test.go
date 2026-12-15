@@ -4,13 +4,12 @@ import (
 	"context"
 	"iter"
 	"maps"
-	"slices"
 	"strings"
 	"testing"
 )
 
 func TestBreak(t *testing.T) {
-	k := slices.Values([]string{"a", "A"})
+	k := Seq("a", "A")
 	for range Unique(k) {
 		break
 	}
@@ -32,19 +31,19 @@ func TestBreak(t *testing.T) {
 	for range Of("b").Difference(k) {
 		break
 	}
-	for range SortedUnion(k, slices.Values([]string{})) {
+	for range SortedUnion(k, Seq[string]()) {
 		break
 	}
-	for range SortedUnion(k, slices.Values([]string{""})) {
+	for range SortedUnion(k, Seq("")) {
 		break
 	}
-	for range SortedIntersection(k, slices.Values([]string{"a"})) {
+	for range SortedIntersection(k, Seq("a")) {
 		break
 	}
-	for range SortedDifference(k, slices.Values([]string{"a"})) {
+	for range SortedDifference(k, Seq("a")) {
 		break
 	}
-	for range GoIter(context.Background(), slices.Values([]string{"", ""}), 0) {
+	for range GoIter(context.Background(), Seq("", ""), 0) {
 		break
 	}
 	for range Of("a").filter(func(string) bool { return true }) {
@@ -53,8 +52,8 @@ func TestBreak(t *testing.T) {
 }
 
 func TestExit(t *testing.T) {
-	k := slices.Values([]string{"a", "A"})
-	for range Intersection(k, slices.Values([]string{})) {
+	k := Seq("a", "A")
+	for range Intersection(k, Seq[string]()) {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
@@ -74,8 +73,8 @@ func TestEmpty(t *testing.T) {
 	for range m.ReverseDifference(maps.Keys(m)) {
 		t.Error("should be empty")
 	}
-	m.DifferenceWith(slices.Values([]string{""}))
-	k := slices.Values([]string{})
+	m.DifferenceWith(Seq(""))
+	k := Seq[string]()
 	Of("").IntersectionWith(k)
 	m.IntersectionCount(k)
 }
@@ -88,7 +87,7 @@ func assertMulti[K any](t *testing.T, seq iter.Seq[K]) {
 }
 
 func TestMulti(t *testing.T) {
-	k := slices.Values([]string{"a", "A", "b"})
+	k := Seq("a", "A", "b")
 	assertMulti(t, Difference(k, k))
 	assertMulti(t, Intersection(k, k))
 	assertMulti(t, Unique(k))

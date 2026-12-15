@@ -165,8 +165,8 @@ func ExampleMapSet_Missing() {
 }
 
 func ExampleEqual() {
-	k := slices.Values([]string{"b", "a", "b"})
-	fmt.Println(Equal(k, k), Equal(k, slices.Values([]string{"a"})))
+	k := Seq("b", "a", "b")
+	fmt.Println(Equal(k, k), Equal(k, Seq("a")))
 	fmt.Println(Equal(k, []string{"a", "b"}), Equal(k, []string{}))
 	fmt.Println(Equal(k, []string{"a", "b", "a", "b"}), Equal(k, []string{"a", "b", "c", "c"}))
 	// Output:
@@ -176,8 +176,8 @@ func ExampleEqual() {
 }
 
 func ExampleEqualCounts() {
-	k := slices.Values([]string{"b", "a", "b"})
-	fmt.Println(EqualCounts(k, k), EqualCounts(k, slices.Values([]string{})))
+	k := Seq("b", "a", "b")
+	fmt.Println(EqualCounts(k, k), EqualCounts(k, Seq[string]()))
 	fmt.Println(EqualCounts(k, []string{"a", "b", "b"}), EqualCounts(k, []string{"a", "a", "b"}))
 	fmt.Println(EqualCounts(k, []string{"a", "b", "b", "a"}), EqualCounts(k, []string{}))
 	// Output:
@@ -187,7 +187,7 @@ func ExampleEqualCounts() {
 }
 
 func ExampleSubsetOf() {
-	s1 := slices.Values([]string{"a"})
+	s1 := Seq("a")
 	s2 := []string{"a", "b"}
 	fmt.Println(SubsetOf(s1, s2), SubsetOf(slices.Values(s2), s1))
 	fmt.Println(SubsetOf(slices.Values(s2), slices.Collect(s1)))
@@ -197,15 +197,15 @@ func ExampleSubsetOf() {
 }
 
 func ExampleMapSet_ContainsAll() {
-	k := slices.Values([]string{"b", "a", "b"})
+	k := Seq("b", "a", "b")
 	fmt.Println(Of("a", "b").ContainsAll(k), Of("a").ContainsAll(k))
 	// Output: true false
 }
 
 func ExampleIntersects() {
-	k := slices.Values([]string{"a"})
+	k := Seq("a")
 	s1 := []string{"b"}
-	s2 := slices.Values([]string{"b", "a"})
+	s2 := Seq("b", "a")
 	fmt.Println(Intersects(k, s1), Intersects(k, s2), Intersects(s2, s1))
 	// Output: false true true
 }
@@ -230,7 +230,7 @@ func ExampleMapSet_DeleteFunc() {
 
 func ExampleMapSet_Toggle() {
 	s := Of("a", "b")
-	s.Toggle(slices.Values([]string{"b", "b"}), struct{}{})
+	s.Toggle(Seq("b", "b"), struct{}{})
 	fmt.Println(s)
 	// Output: map[a:{} b:{}]
 }
@@ -243,7 +243,7 @@ func ExampleMapSet_SymmetricDifferenceWith() {
 }
 
 func ExampleIntersection() {
-	s1 := slices.Values([]string{"a", "b", "d", "b"})
+	s1 := Seq("a", "b", "d", "b")
 	s2 := []string{"a", "a", "b", "b", "c"}
 	fmt.Println(slices.Collect(Intersection(s1, slices.Values(s2))))
 	fmt.Println(slices.Collect(Intersection(s1, s2)))
@@ -253,7 +253,7 @@ func ExampleIntersection() {
 }
 
 func ExampleDifference() {
-	s1 := slices.Values([]string{"a", "b"})
+	s1 := Seq("a", "b")
 	s2 := []string{"b", "c"}
 	fmt.Println(slices.Collect(Difference(s1, s2)))
 	fmt.Println(slices.Collect(Difference(s1, slices.Values(s2))))
@@ -263,7 +263,7 @@ func ExampleDifference() {
 }
 
 func ExampleMapSet_ReverseDifference() {
-	k := slices.Values([]string{"b", "c"})
+	k := Seq("b", "c")
 	fmt.Println(slices.Collect(Of("a", "b").ReverseDifference(k)))
 	// Output: [c]
 }
@@ -280,13 +280,13 @@ func ExampleCast() {
 }
 
 func ExampleCollectDefault() {
-	k := slices.Values([]string{"b", "a", "b"})
+	k := Seq("b", "a", "b")
 	fmt.Println(CollectDefault(k, true))
 	// Output: map[a:true b:true]
 }
 
 func ExampleCollect() {
-	k := slices.Values([]string{"b", "a", "b"})
+	k := Seq("b", "a", "b")
 	fmt.Println(Collect(k))
 	// Output: map[a:{} b:{}]
 }
@@ -297,7 +297,7 @@ func ExampleOf() {
 }
 
 func ExampleUnique() {
-	k := slices.Values([]string{"b", "a", "b"})
+	k := Seq("b", "a", "b")
 	fmt.Println(slices.Collect(Unique(k)))
 	// Output: [b a]
 }
@@ -312,7 +312,7 @@ func ExampleUniqueBy() {
 }
 
 func ExampleCompact() {
-	k := slices.Values([]string{"b", "b", "a", "a", "b"})
+	k := Seq("b", "b", "a", "a", "b")
 	for key, count := range Compact(k) {
 		fmt.Println(key, count)
 	}
@@ -323,7 +323,7 @@ func ExampleCompact() {
 }
 
 func ExampleCompactBy() {
-	k := slices.Values([]string{"B", "b", "A", "a", "b"})
+	k := Seq("B", "b", "A", "a", "b")
 	for key, values := range CompactBy(k, strings.ToLower) {
 		fmt.Println(key, values)
 	}
@@ -334,12 +334,12 @@ func ExampleCompactBy() {
 }
 
 func ExampleIndex() {
-	fmt.Println(Index(slices.Values([]string{"b", "a", "b"})))
+	fmt.Println(Index(Seq("b", "a", "b")))
 	// Output: map[a:1 b:0]
 }
 
 func ExampleCount() {
-	fmt.Println(Count(slices.Values([]string{"b", "a", "b"})))
+	fmt.Println(Count(Seq("b", "a", "b")))
 	// Output: map[a:1 b:2]
 }
 
@@ -375,13 +375,13 @@ func ExampleMemoize() {
 }
 
 func ExampleCompareValues() {
-	c := CompareValues(Index(slices.Values([]string{"c", "b", "a"})))
-	fmt.Println(slices.SortedFunc(slices.Values([]string{"a", "b"}), c))
+	c := CompareValues(Index(Seq("c", "b", "a")))
+	fmt.Println(slices.SortedFunc(Seq("a", "b"), c))
 	// Output: [b a]
 }
 
 func ExampleSorted() {
-	fmt.Println(Sorted(Index(slices.Values([]string{"b", "a", "b"}))))
+	fmt.Println(Sorted(Index(Seq("b", "a", "b"))))
 	// Output: [b a]
 }
 
@@ -400,15 +400,20 @@ func ExampleMax() {
 }
 
 func ExampleIsEmpty() {
-	s := slices.Values([]int{})
+	s := Seq[int]()
 	fmt.Println(IsEmpty(s))
 	// Output: true
 }
 
 func ExampleSize() {
-	s := slices.Values([]int{0, 0, 0})
+	s := Seq(0, 0, 0)
 	fmt.Println(Size(s))
 	// Output: 3
+}
+
+func ExampleSeq() {
+	fmt.Println(slices.Collect(Seq("b", "a", "b")))
+	// Output: [b a b]
 }
 
 func ExampleKeys() {
@@ -418,25 +423,25 @@ func ExampleKeys() {
 }
 
 func ExampleSortedUnion() {
-	s1, s2 := slices.Values([]string{"b", "c"}), slices.Values([]string{"a", "b", "d"})
+	s1, s2 := Seq("b", "c"), Seq("a", "b", "d")
 	fmt.Println(slices.Collect(SortedUnion(s1, s2)))
 	// Output: [a b b c d]
 }
 
 func ExampleSortedIntersection() {
-	s1, s2 := slices.Values([]string{"b", "c", "d", "d"}), slices.Values([]string{"a", "b", "d"})
+	s1, s2 := Seq("b", "c", "d", "d"), Seq("a", "b", "d")
 	fmt.Println(slices.Collect(SortedIntersection(s1, s2)))
 	// Output: [b d]
 }
 
 func ExampleSortedDifference() {
-	s1, s2 := slices.Values([]string{"b", "b", "c"}), slices.Values([]string{"a", "b", "d"})
+	s1, s2 := Seq("b", "b", "c"), Seq("a", "b", "d")
 	fmt.Println(slices.Collect(SortedDifference(s1, s2)))
 	// Output: [b c]
 }
 
 func ExampleGoIter() {
-	s := slices.Values([]string{"a", "b", "c"})
+	s := Seq("a", "b", "c")
 	fmt.Println(slices.Collect(GoIter(context.Background(), s, 0)))
 	// Output: [a b c]
 }

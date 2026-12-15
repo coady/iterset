@@ -9,33 +9,33 @@ import (
 )
 
 func ExampleMapSet_Equal() {
-	k := slices.Values([]string{"b", "a", "b"})
+	k := Seq("b", "a", "b")
 	fmt.Println(Of("a", "b").Equal(k), Of("a").Equal(k))
 	// Output: true false
 }
 
 func ExampleMapSet_SubsetOf() {
-	k := slices.Values([]string{"b", "a", "b"})
+	k := Seq("b", "a", "b")
 	fmt.Println(Of("a").SubsetOf(k), Of("a", "c").SubsetOf(k))
 	// Output: true false
 }
 
 func ExampleMapSet_Intersects() {
-	k := slices.Values([]string{"b", "a", "b"})
+	k := Seq("b", "a", "b")
 	fmt.Println(Of("c").Intersects(k), Of("a").Intersects(k))
 	// Output: false true
 }
 
 func ExampleMapSet_IntersectionWith() {
 	s := Of("a", "b", "c")
-	s.IntersectionWith(slices.Values([]string{"b", "c", "d"}))
+	s.IntersectionWith(Seq("b", "c", "d"))
 	fmt.Println(s)
 	// Output: map[b:{} c:{}]
 }
 
 func ExampleMapSet_Intersection() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
-	s := slices.Values([]string{"b", "c"})
+	s := Seq("b", "c")
 	for key, value := range m.Intersection(s) {
 		fmt.Println(key, value)
 	}
@@ -49,14 +49,14 @@ func ExampleMapSet_IntersectionCount() {
 }
 
 func ExampleMapSet_Difference() {
-	k := slices.Values([]string{"b", "c"})
+	k := Seq("b", "c")
 	fmt.Println(maps.Collect(Of("a", "b").Difference(k)))
 	// Output: map[a:{}]
 }
 
 func ExampleMapSet_DifferenceWith() {
 	s := Of("a", "b")
-	s.DifferenceWith(slices.Values([]string{"b", "c"}))
+	s.DifferenceWith(Seq("b", "c"))
 	fmt.Println(s)
 	// Output: map[a:{}]
 }
