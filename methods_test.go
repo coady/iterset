@@ -56,17 +56,6 @@ func ExampleMapSet_Intersection() {
 	// map[b:1]
 }
 
-func ExampleMapSet_IntersectionWith() {
-	s := Of("a", "b", "c")
-	s.IntersectionWith(Seq("b", "c", "d"))
-	fmt.Println(s)
-	s.IntersectionWith(Of("a"))
-	fmt.Println(s)
-	// Output:
-	// map[b:{} c:{}]
-	// map[]
-}
-
 func ExampleMapSet_Intersects() {
 	k := []string{"b", "a", "b"}
 	fmt.Println(Of("c").Intersects(slices.Values(k)), Of("a").Intersects(Of(k...)))

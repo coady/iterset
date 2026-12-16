@@ -74,9 +74,7 @@ func TestEmpty(t *testing.T) {
 		t.Error("should be empty")
 	}
 	m.DifferenceWith(Seq(""))
-	k := Seq[string]()
-	Of("").IntersectionWith(k)
-	m.IntersectionCount(k)
+	m.IntersectionCount(Seq[string]())
 }
 
 func assertMulti[K any](t *testing.T, seq iter.Seq[K]) {

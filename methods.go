@@ -110,19 +110,9 @@ func (m MapSet[K, V]) Intersection[S iter.Seq[K] | MapSet[K, V]](keys S) iter.Se
 //   - [MapSet.Intersection] to not modify in-place
 //
 // Performance:
-//   - time: O(m+k) if seq
-//   - time: O(m) if map
-//   - space: O(min(m, k)) if seq
-func (m MapSet[K, V]) IntersectionWith[S iter.Seq[K] | MapSet[K, V]](keys S) {
-	switch keys := any(keys).(type) {
-	case iter.Seq[K]:
-		s := m.intersectionSet(keys)
-		if len(s) < len(m) {
-			intersectionWith(m, s)
-		}
-	case MapSet[K, V]:
-		intersectionWith(m, keys)
-	}
+//   - time: O(m)
+func (m MapSet[K, V]) IntersectionWith[V2 any](keys MapSet[K, V2]) {
+	intersectionWith(m, keys)
 }
 
 // Intersects reports whether any key is present.

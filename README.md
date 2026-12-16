@@ -54,7 +54,7 @@ There are constructors for all common use cases.
 Methods support iterators, compatible with `slices.Values` and `maps.Keys`. Implementations are asymptotically optimal, and exit early where relevant.
 * `Difference{With}`
 * `Equal`
-* `Intersection{Count,With}`
+* `Intersection{Count}`
 * `Intersects`
 * `SymmetricDifference{With}`
 * `Union{With}`

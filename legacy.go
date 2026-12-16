@@ -61,13 +61,9 @@ func (m MapSet[K, V]) Intersection(keys iter.Seq[K]) iter.Seq2[K, V] {
 //   - [MapSet.Intersection] to not modify in-place
 //
 // Performance:
-//   - time: O(m+k)
-//   - space: O(min(m, k))
-func (m MapSet[K, V]) IntersectionWith(keys iter.Seq[K]) {
-	s := m.intersectionSet(keys)
-	if len(s) < len(m) {
-		intersectionWith(m, s)
-	}
+//   - time: O(m)
+func (m MapSet[K, V]) IntersectionWith(keys MapSet[K, V]) {
+	intersectionWith(m, keys)
 }
 
 // Intersects reports whether any key is present.

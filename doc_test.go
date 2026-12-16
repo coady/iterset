@@ -186,6 +186,17 @@ func ExampleMapSet_Insert() {
 	// Output: false true 3
 }
 
+func ExampleMapSet_IntersectionWith() {
+	s := Of("a", "b", "c")
+	s.IntersectionWith(Of("b", "c", "d"))
+	fmt.Println(s)
+	s.IntersectionWith(Set[string]{})
+	fmt.Println(s)
+	// Output:
+	// map[b:{} c:{}]
+	// map[]
+}
+
 func ExampleMapSet_Missing() {
 	s := Of("b", "a", "b")
 	fmt.Println(slices.DeleteFunc([]string{"a", "c"}, s.Missing))
