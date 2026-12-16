@@ -7,80 +7,6 @@ import (
 	"maps"
 )
 
-// Equal returns whether the key sets are equivalent.
-//
-// Related:
-//   - [maps.Equal] to compare values
-//   - [maps.EqualFunc] for two maps
-//
-// Performance:
-//   - time: O(k)
-//   - space: O(min(m, k))
-func (m MapSet[K, V]) Equal(keys iter.Seq[K]) bool {
-	return m.equal(keys)
-}
-
-// SubsetOf returns whether every map key is present in keys.
-//
-// Related:
-//   - [MapSet.ContainsAll] for the other polarity (better when the argument is a sequence)
-//   - [SubsetOf] if the receiver was not a map
-//
-// Performance:
-//   - time: O(k)
-//   - space: O(min(m, k))
-func (m MapSet[K, V]) SubsetOf(keys iter.Seq[K]) bool {
-	return len(m) == len(m.intersectionSet(keys))
-}
-
-// Intersects reports whether any key is present.
-// Use [maps.Keys] on the smaller of two maps.
-//
-// Performance:
-//   - time: O(k)
-func (m MapSet[K, V]) Intersects(keys iter.Seq[K]) bool {
-	return len(m) > 0 && !allFunc(keys, m.Missing)
-}
-
-// IntersectionWith keeps only the keys present in both.
-// Receiver values are retained.
-//
-// Related:
-//   - [MapSet.Intersection] to not modify in-place
-//
-// Performance:
-//   - time: O(m+k)
-//   - space: O(min(m, k))
-func (m MapSet[K, V]) IntersectionWith(keys iter.Seq[K]) {
-	s := m.intersectionSet(keys)
-	if len(s) < len(m) {
-		intersectionWith(m, s)
-	}
-}
-
-// Intersection returns the ordered key-value pairs which are present in both.
-// Use [maps.Keys] on the smaller of two maps.
-//
-// Related:
-//   - [MapSet.IntersectionWith] to modify in-place
-//
-// Performance:
-//   - time: O(k)
-func (m MapSet[K, V]) Intersection(keys iter.Seq[K]) iter.Seq2[K, V] {
-	return m.intersection(keys)
-}
-
-// IntersectionCount returns the number of keys present in both.
-//
-// Related:
-//   - [MapSet.Overlap] for distinct count
-//
-// Performance:
-//   - time: O(k)
-func (m MapSet[K, V]) IntersectionCount(keys iter.Seq[K]) int {
-	return m.intersectionCount(keys)
-}
-
 // Difference returns the key-value pairs which are not present in the keys.
 //
 // Related:
@@ -101,6 +27,56 @@ func (m MapSet[K, V]) Difference(keys iter.Seq[K]) iter.Seq2[K, V] {
 //   - [MapSet.Difference] to not modify in-place
 func (m MapSet[K, V]) DifferenceWith(keys iter.Seq[K]) {
 	m.differenceWith(keys)
+}
+
+// Equal returns whether the key sets are equivalent.
+//
+// Related:
+//   - [maps.Equal] to compare values
+//   - [maps.EqualFunc] for two maps
+//
+// Performance:
+//   - time: O(k)
+//   - space: O(min(m, k))
+func (m MapSet[K, V]) Equal(keys iter.Seq[K]) bool {
+	return m.equal(keys)
+}
+
+// Intersection returns the ordered key-value pairs which are present in both.
+// Use [maps.Keys] on the smaller of two maps.
+//
+// Related:
+//   - [MapSet.IntersectionWith] to modify in-place
+//
+// Performance:
+//   - time: O(k)
+func (m MapSet[K, V]) Intersection(keys iter.Seq[K]) iter.Seq2[K, V] {
+	return m.intersection(keys)
+}
+
+// IntersectionWith keeps only the keys present in both.
+// Receiver values are retained.
+//
+// Related:
+//   - [MapSet.Intersection] to not modify in-place
+//
+// Performance:
+//   - time: O(m+k)
+//   - space: O(min(m, k))
+func (m MapSet[K, V]) IntersectionWith(keys iter.Seq[K]) {
+	s := m.intersectionSet(keys)
+	if len(s) < len(m) {
+		intersectionWith(m, s)
+	}
+}
+
+// Intersects reports whether any key is present.
+// Use [maps.Keys] on the smaller of two maps.
+//
+// Performance:
+//   - time: O(k)
+func (m MapSet[K, V]) Intersects(keys iter.Seq[K]) bool {
+	return len(m) > 0 && !allFunc(keys, m.Missing)
 }
 
 // SymmetricDifference returns keys which are not in both.
@@ -146,6 +122,17 @@ func (m MapSet[K, V]) UnionWith(seq iter.Seq2[K, V]) {
 	maps.Insert(m, seq)
 }
 
+// IntersectionCount returns the number of keys present in both.
+//
+// Related:
+//   - [MapSet.Overlap] for distinct count
+//
+// Performance:
+//   - time: O(k)
+func (m MapSet[K, V]) IntersectionCount(keys iter.Seq[K]) int {
+	return m.intersectionCount(keys)
+}
+
 // Overlap returns the sizes of the intersection and differences:
 // left only, both, right only.
 //
@@ -161,4 +148,17 @@ func (m MapSet[K, V]) UnionWith(seq iter.Seq2[K, V]) {
 //   - space: Θ(k)
 func (m MapSet[K, V]) Overlap(keys iter.Seq[K]) (int, int, int) {
 	return m.overlap(keys)
+}
+
+// SubsetOf returns whether every map key is present in keys.
+//
+// Related:
+//   - [MapSet.ContainsAll] for the other polarity (better when the argument is a sequence)
+//   - [SubsetOf] if the receiver was not a map
+//
+// Performance:
+//   - time: O(k)
+//   - space: O(min(m, k))
+func (m MapSet[K, V]) SubsetOf(keys iter.Seq[K]) bool {
+	return len(m) == len(m.intersectionSet(keys))
 }

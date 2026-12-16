@@ -20,9 +20,6 @@ func allFunc[V any](seq iter.Seq[V], f func(V) bool) bool {
 // Set operations are key based; values are retained but otherwise ignored.
 type MapSet[K comparable, V any] map[K]V
 
-// Set is a [MapSet] with empty struct values.
-type Set[K comparable] = MapSet[K, struct{}]
-
 func (m MapSet[K, V]) add(key K) {
 	var value V
 	m[key] = value
@@ -124,6 +121,43 @@ func (m MapSet[K, V]) differenceWith(keys iter.Seq[K]) {
 	}
 }
 
+func (m MapSet[K, V]) overlap(keys iter.Seq[K]) (int, int, int) {
+	inter, diff := Set[K]{}, Set[K]{}
+	for key := range keys {
+		if m.Contains(key) {
+			inter.add(key)
+		} else {
+			diff.add(key)
+		}
+	}
+	return len(m) - len(inter), len(inter), len(diff)
+}
+
+// [collection/set] interface
+
+// Set is a [MapSet] with empty struct values.
+type Set[K comparable] = MapSet[K, struct{}]
+
+// Collect returns unique keys with an empty struct value.
+//
+// Related:
+//   - [CollectDefault] for a different value type
+func Collect[K comparable](keys iter.Seq[K]) Set[K] {
+	return CollectDefault(keys, struct{}{})
+}
+
+// Of returns unique keys with an empty struct value.
+//
+// Related:
+//   - [Collect] for an iter.Seq
+func Of[K comparable](keys ...K) Set[K] {
+	s := make(Set[K], len(keys))
+	for _, key := range keys {
+		s.add(key)
+	}
+	return s
+}
+
 // Contains returns whether the key is present.
 //
 // Related:
@@ -131,41 +165,6 @@ func (m MapSet[K, V]) differenceWith(keys iter.Seq[K]) {
 func (m MapSet[K, V]) Contains(key K) bool {
 	_, ok := m[key]
 	return ok
-}
-
-// Missing returns whether the key is not present. ![MapSet.Contains] is preferred;
-// Missing exists to pass as a function value, e.g. to [slices.DeleteFunc].
-//
-// Related:
-//   - [MapSet.Intersects] for multiple keys
-func (m MapSet[K, V]) Missing(key K) bool {
-	_, ok := m[key]
-	return !ok
-}
-
-// ContainsAll returns whether all keys are present.
-//
-// Related:
-//   - [MapSet.SubsetOf] for a map with reversed arguments
-//
-// Performance:
-//   - time: O(k)
-func (m MapSet[K, V]) ContainsAll(keys iter.Seq[K]) bool {
-	return allFunc(keys, m.Contains)
-}
-
-// Insert adds the key with a zero value if it is not already present.
-// Returns whether the set changed.
-//
-// Related:
-//   - [Collect] to build a map from a sequence with a default value
-//   - [maps.Insert] for an iter.Seq2
-func (m MapSet[K, V]) Insert(key K) bool {
-	if m.Contains(key) {
-		return false
-	}
-	m.add(key)
-	return true
 }
 
 // Delete removes the key.
@@ -191,17 +190,28 @@ func (m MapSet[K, V]) DeleteFunc(del func(K) bool) bool {
 	return len(m) < size
 }
 
-// Toggle removes present keys and inserts missing keys with value.
-// Duplicate keys in the sequence are applied in order.
+// Insert adds the key with a zero value if it is not already present.
+// Returns whether the set changed.
 //
 // Related:
-//   - [MapSet.SymmetricDifferenceWith] for a map
-func (m MapSet[K, V]) Toggle(keys iter.Seq[K], value V) {
-	for key := range keys {
-		if !m.Delete(key) {
-			m[key] = value
-		}
+//   - [Collect] to build a map from a sequence with a default value
+//   - [maps.Insert] for an iter.Seq2
+func (m MapSet[K, V]) Insert(key K) bool {
+	if m.Contains(key) {
+		return false
 	}
+	m.add(key)
+	return true
+}
+
+// Missing returns whether the key is not present. ![MapSet.Contains] is preferred;
+// Missing exists to pass as a function value, e.g. to [slices.DeleteFunc].
+//
+// Related:
+//   - [MapSet.Intersects] for multiple keys
+func (m MapSet[K, V]) Missing(key K) bool {
+	_, ok := m[key]
+	return !ok
 }
 
 // SymmetricDifferenceWith removes present keys and inserts missing keys with values.
@@ -220,31 +230,7 @@ func (m MapSet[K, V]) SymmetricDifferenceWith(keys MapSet[K, V]) {
 	}
 }
 
-// ReverseDifference returns the ordered keys which are not present in the map.
-// Also known as the relative complement.
-//
-// Performance:
-//   - time: O(k)
-func (m MapSet[K, V]) ReverseDifference(keys iter.Seq[K]) iter.Seq[K] {
-	if len(m) == 0 {
-		return keys
-	}
-	return func(yield func(K) bool) {
-		keys(func(key K) bool { return m.Contains(key) || yield(key) })
-	}
-}
-
-func (m MapSet[K, V]) overlap(keys iter.Seq[K]) (int, int, int) {
-	inter, diff := Set[K]{}, Set[K]{}
-	for key := range keys {
-		if m.Contains(key) {
-			inter.add(key)
-		} else {
-			diff.add(key)
-		}
-	}
-	return len(m) - len(inter), len(inter), len(diff)
-}
+// additional constructors
 
 // Cast returns a zero-copy [MapSet].
 // Equivalent to `MapSet[K, V](m)` without having to specify concrete types.
@@ -268,43 +254,6 @@ func CollectDefault[K comparable, V any](keys iter.Seq[K], value V) MapSet[K, V]
 	return m
 }
 
-// Collect returns unique keys with an empty struct value.
-//
-// Related:
-//   - [CollectDefault] for a different value type
-func Collect[K comparable](keys iter.Seq[K]) Set[K] {
-	return CollectDefault(keys, struct{}{})
-}
-
-// Of returns unique keys with an empty struct value.
-//
-// Related:
-//   - [Collect] for an iter.Seq
-func Of[K comparable](keys ...K) Set[K] {
-	s := make(Set[K], len(keys))
-	for _, key := range keys {
-		s.add(key)
-	}
-	return s
-}
-
-// Index returns unique keys with their first index position.
-//
-// Related:
-//   - [Unique] to return an ordered sequence
-//   - [Sorted] to restore original order
-func Index[K comparable](keys iter.Seq[K]) MapSet[K, int] {
-	m := MapSet[K, int]{}
-	i := 0
-	for key := range keys {
-		if !m.Contains(key) {
-			m[key] = i
-		}
-		i += 1
-	}
-	return m
-}
-
 // Count returns unique keys with their counts.
 //
 // Related:
@@ -313,20 +262,6 @@ func Count[K comparable](keys iter.Seq[K]) MapSet[K, int] {
 	m := MapSet[K, int]{}
 	for key := range keys {
 		m[key] += 1
-	}
-	return m
-}
-
-// IndexBy returns values indexed by key function.
-// If there are collisions, the last value remains.
-//
-// Related:
-//   - [UniqueBy] to return an ordered sequence
-//   - [GroupBy] to retain all values
-func IndexBy[K comparable, V any, S iter.Seq[V] | []V](values S, key func(V) K) MapSet[K, V] {
-	m := sized[K, V, V](values)
-	for value := range sequence[V](values) {
-		m[key(value)] = value
 	}
 	return m
 }
@@ -357,6 +292,48 @@ func GroupBy[K comparable, V any, S iter.Seq[V] | []V](values S, key func(V) K) 
 	return m
 }
 
+// Index returns unique keys with their first index position.
+//
+// Related:
+//   - [Unique] to return an ordered sequence
+//   - [Sorted] to restore original order
+func Index[K comparable](keys iter.Seq[K]) MapSet[K, int] {
+	m := MapSet[K, int]{}
+	i := 0
+	for key := range keys {
+		if !m.Contains(key) {
+			m[key] = i
+		}
+		i += 1
+	}
+	return m
+}
+
+// IndexBy returns values indexed by key function.
+// If there are collisions, the last value remains.
+//
+// Related:
+//   - [UniqueBy] to return an ordered sequence
+//   - [GroupBy] to retain all values
+func IndexBy[K comparable, V any, S iter.Seq[V] | []V](values S, key func(V) K) MapSet[K, V] {
+	m := sized[K, V, V](values)
+	for value := range sequence[V](values) {
+		m[key(value)] = value
+	}
+	return m
+}
+
+// Memoize caches function call.
+func Memoize[K comparable, V any, S iter.Seq[K] | []K](keys S, f func(K) V) MapSet[K, V] {
+	m := sized[K, V, K](keys)
+	for key := range sequence[K](keys) {
+		if !m.Contains(key) {
+			m[key] = f(key)
+		}
+	}
+	return m
+}
+
 // Reduce combines values grouped by keys with binary function.
 //
 // Related:
@@ -373,13 +350,42 @@ func Reduce[K comparable, V any](seq iter.Seq2[K, V], f func(V, V) V) MapSet[K, 
 	return m
 }
 
-// Memoize caches function call.
-func Memoize[K comparable, V any, S iter.Seq[K] | []K](keys S, f func(K) V) MapSet[K, V] {
-	m := sized[K, V, K](keys)
-	for key := range sequence[K](keys) {
-		if !m.Contains(key) {
-			m[key] = f(key)
+// additional methods
+
+// ContainsAll returns whether all keys are present.
+//
+// Related:
+//   - [MapSet.SubsetOf] for a map with reversed arguments
+//
+// Performance:
+//   - time: O(k)
+func (m MapSet[K, V]) ContainsAll(keys iter.Seq[K]) bool {
+	return allFunc(keys, m.Contains)
+}
+
+// ReverseDifference returns the ordered keys which are not present in the map.
+// Also known as the relative complement.
+//
+// Performance:
+//   - time: O(k)
+func (m MapSet[K, V]) ReverseDifference(keys iter.Seq[K]) iter.Seq[K] {
+	if len(m) == 0 {
+		return keys
+	}
+	return func(yield func(K) bool) {
+		keys(func(key K) bool { return m.Contains(key) || yield(key) })
+	}
+}
+
+// Toggle removes present keys and inserts missing keys with value.
+// Duplicate keys in the sequence are applied in order.
+//
+// Related:
+//   - [MapSet.SymmetricDifferenceWith] for a map
+func (m MapSet[K, V]) Toggle(keys iter.Seq[K], value V) {
+	for key := range keys {
+		if !m.Delete(key) {
+			m[key] = value
 		}
 	}
-	return m
 }

@@ -24,6 +24,31 @@ func setup(b *testing.B) (MapSet[int, struct{}], iter.Seq[int]) {
 	return s, slices.Values(k)
 }
 
+func BenchmarkMapSet_Difference(b *testing.B) {
+	s, k := setup(b)
+	for b.Loop() {
+		for range s.Difference(k) {
+		}
+	}
+}
+
+func BenchmarkDifference(b *testing.B) {
+	s, k := setup(b)
+	for b.Loop() {
+		for range Difference(maps.Keys(s), k) {
+		}
+	}
+}
+
+func BenchmarkDifferenceSlice(b *testing.B) {
+	s, k := setup(b)
+	slc := slices.Collect(k)
+	for b.Loop() {
+		for range Difference(maps.Keys(s), slc) {
+		}
+	}
+}
+
 func BenchmarkMapSet_Equal(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
@@ -75,57 +100,6 @@ func BenchmarkEqualCountsSlice(b *testing.B) {
 	}
 }
 
-func BenchmarkMapSet_ContainsAll(b *testing.B) {
-	s, k := setup(b)
-	for b.Loop() {
-		s.ContainsAll(k)
-	}
-}
-
-func BenchmarkMapSet_SubsetOf(b *testing.B) {
-	s, k := setup(b)
-	for b.Loop() {
-		s.SubsetOf(k)
-	}
-}
-
-func BenchmarkSubsetOf(b *testing.B) {
-	s, k := setup(b)
-	for b.Loop() {
-		SubsetOf(maps.Keys(s), k)
-	}
-}
-
-func BenchmarkSubsetOfSlice(b *testing.B) {
-	s, k := setup(b)
-	slc := slices.Collect(k)
-	for b.Loop() {
-		SubsetOf(maps.Keys(s), slc)
-	}
-}
-
-func BenchmarkMapSet_Intersects(b *testing.B) {
-	s, k := setup(b)
-	for b.Loop() {
-		s.Intersects(k)
-	}
-}
-
-func BenchmarkIntersects(b *testing.B) {
-	s, k := setup(b)
-	for b.Loop() {
-		Intersects(maps.Keys(s), k)
-	}
-}
-
-func BenchmarkIntersectsSlice(b *testing.B) {
-	s, k := setup(b)
-	slc := slices.Collect(k)
-	for b.Loop() {
-		Intersects(maps.Keys(s), slc)
-	}
-}
-
 func BenchmarkMapSet_Intersection(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
@@ -151,36 +125,32 @@ func BenchmarkIntersectSlice(b *testing.B) {
 	}
 }
 
-func BenchmarkMapSet_Difference(b *testing.B) {
+func BenchmarkMapSet_IntersectionCount(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
-		for range s.Difference(k) {
-		}
+		s.IntersectionCount(k)
 	}
 }
 
-func BenchmarkDifference(b *testing.B) {
+func BenchmarkMapSet_Intersects(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
-		for range Difference(maps.Keys(s), k) {
-		}
+		s.Intersects(k)
 	}
 }
 
-func BenchmarkDifferenceSlice(b *testing.B) {
+func BenchmarkIntersects(b *testing.B) {
+	s, k := setup(b)
+	for b.Loop() {
+		Intersects(maps.Keys(s), k)
+	}
+}
+
+func BenchmarkIntersectsSlice(b *testing.B) {
 	s, k := setup(b)
 	slc := slices.Collect(k)
 	for b.Loop() {
-		for range Difference(maps.Keys(s), slc) {
-		}
-	}
-}
-
-func BenchmarkMapSet_ReverseDifference(b *testing.B) {
-	s, k := setup(b)
-	for b.Loop() {
-		for range s.ReverseDifference(k) {
-		}
+		Intersects(maps.Keys(s), slc)
 	}
 }
 
@@ -192,6 +162,21 @@ func BenchmarkMapSet_SymmetricDifference(b *testing.B) {
 	}
 }
 
+func BenchmarkMapSet_ContainsAll(b *testing.B) {
+	s, k := setup(b)
+	for b.Loop() {
+		s.ContainsAll(k)
+	}
+}
+
+func BenchmarkMapSet_ReverseDifference(b *testing.B) {
+	s, k := setup(b)
+	for b.Loop() {
+		for range s.ReverseDifference(k) {
+		}
+	}
+}
+
 func BenchmarkMapSet_Overlap(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
@@ -199,26 +184,33 @@ func BenchmarkMapSet_Overlap(b *testing.B) {
 	}
 }
 
-func BenchmarkMapSet_IntersectionCount(b *testing.B) {
+func BenchmarkMapSet_SubsetOf(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
-		s.IntersectionCount(k)
+		s.SubsetOf(k)
 	}
 }
 
-func BenchmarkUnique(b *testing.B) {
-	_, k := setup(b)
+func BenchmarkSubsetOf(b *testing.B) {
+	s, k := setup(b)
 	for b.Loop() {
-		for range Unique(k) {
-		}
+		SubsetOf(maps.Keys(s), k)
 	}
 }
 
-func BenchmarkUniqueBy(b *testing.B) {
-	_, k := setup(b)
+func BenchmarkSubsetOfSlice(b *testing.B) {
+	s, k := setup(b)
+	slc := slices.Collect(k)
 	for b.Loop() {
-		for range UniqueBy(k, identity[int]) {
-		}
+		SubsetOf(maps.Keys(s), slc)
+	}
+}
+
+func BenchmarkOf(b *testing.B) {
+	_, k := setup(b)
+	s := slices.Collect(k)
+	for b.Loop() {
+		Of(s...)
 	}
 }
 
@@ -239,11 +231,10 @@ func BenchmarkCompactBy(b *testing.B) {
 	}
 }
 
-func BenchmarkOf(b *testing.B) {
+func BenchmarkGroupBy(b *testing.B) {
 	_, k := setup(b)
-	s := slices.Collect(k)
 	for b.Loop() {
-		Of(s...)
+		GroupBy(k, identity[int])
 	}
 }
 
@@ -254,10 +245,19 @@ func BenchmarkIndexBy(b *testing.B) {
 	}
 }
 
-func BenchmarkGroupBy(b *testing.B) {
+func BenchmarkUnique(b *testing.B) {
 	_, k := setup(b)
 	for b.Loop() {
-		GroupBy(k, identity[int])
+		for range Unique(k) {
+		}
+	}
+}
+
+func BenchmarkUniqueBy(b *testing.B) {
+	_, k := setup(b)
+	for b.Loop() {
+		for range UniqueBy(k, identity[int]) {
+		}
 	}
 }
 

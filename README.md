@@ -38,49 +38,49 @@ Map builtins and [maps](https://pkg.go.dev/maps) cover the rest of the standard 
 
 ### Constructors
 There are constructors for all common use cases.
-* `Cast` a map
 * `Collect{Default}` with default value
 * `Of` from variadic args
-* `Unique{By}` iterates keys in order
+* `Cast` a map
 * `Compact{By}` iterates consecutive grouped keys
-* `Index` retains original position
 * `Count` stores key counts
-* `IndexBy` stores values by key function
 * `Group{By}` stores slices grouped by keys
-* `Reduce` combines values grouped by keys
+* `Index` retains original position
+* `IndexBy` stores values by key function
 * `Memoize` caches function call
+* `Reduce` combines values grouped by keys
+* `Unique{By}` iterates keys in order
 
 ### Methods
 Methods support iterators, compatible with `slices.Values` and `maps.Keys`. Implementations are asymptotically optimal, and exit early where relevant.
-* `Equal`
-* `ContainsAll`
-* `SubsetOf`
-* `Intersects`
-* `Union{With}`
-* `Intersection{Count,With}`
 * `Difference{With}`
-* `ReverseDifference`
+* `Equal`
+* `Intersection{Count,With}`
+* `Intersects`
 * `SymmetricDifference{With}`
+* `Union{With}`
+* `ContainsAll`
+* `ReverseDifference`
+* `SubsetOf`
 * `Toggle`
 
 As of Go 1.27, generic methods also accept slices and maps when that adds value: better performance, or compatibility with the standard set interface. Slices and maps may exit early based on size; maps may use an asymptotically better algorithm.
-* `Equal`
-* `SubsetOf`
-* `Intersects`
-* `Intersection{Count,With}`
 * `Difference{With}`
+* `Equal`
+* `Intersection{Count,With}`
+* `Intersects`
 * `SymmetricDifference`
 * `Union{With}`
 * `Overlap`
+* `SubsetOf`
 
 ### Functions
 Some operations are also functions, to avoid making unnecessary maps. Note there is a trade-off between early exits versus iteration overhead. If one sequence is expected to be smaller, it is often faster to collect it into a map anyway. Slice parameters are also optimized where possible.
-* `Equal{Counts}`
-* `SubsetOf`
-* `Intersects`
-* `Intersection`
 * `Difference`
+* `Equal{Counts}`
+* `Intersection`
+* `Intersects`
 * `Sorted{Union,Intersection,Difference}`
+* `SubsetOf`
 
 Includes general sequence utilities which complement the set operations. These are subject to change as [iter patterns](https://github.com/golang/go/issues/61898) progress.
 * `IsEmpty`

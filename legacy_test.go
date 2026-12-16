@@ -8,46 +8,6 @@ import (
 	"slices"
 )
 
-func ExampleMapSet_Equal() {
-	k := Seq("b", "a", "b")
-	fmt.Println(Of("a", "b").Equal(k), Of("a").Equal(k))
-	// Output: true false
-}
-
-func ExampleMapSet_SubsetOf() {
-	k := Seq("b", "a", "b")
-	fmt.Println(Of("a").SubsetOf(k), Of("a", "c").SubsetOf(k))
-	// Output: true false
-}
-
-func ExampleMapSet_Intersects() {
-	k := Seq("b", "a", "b")
-	fmt.Println(Of("c").Intersects(k), Of("a").Intersects(k))
-	// Output: false true
-}
-
-func ExampleMapSet_IntersectionWith() {
-	s := Of("a", "b", "c")
-	s.IntersectionWith(Seq("b", "c", "d"))
-	fmt.Println(s)
-	// Output: map[b:{} c:{}]
-}
-
-func ExampleMapSet_Intersection() {
-	m := MapSet[string, int]{"a": 0, "b": 1}
-	s := Seq("b", "c")
-	for key, value := range m.Intersection(s) {
-		fmt.Println(key, value)
-	}
-	// Output: b 1
-}
-
-func ExampleMapSet_IntersectionCount() {
-	s, k := Of("a", "b"), Of("b", "c", "d")
-	fmt.Println(s.IntersectionCount(maps.Keys(k)))
-	// Output: 1
-}
-
 func ExampleMapSet_Difference() {
 	k := Seq("b", "c")
 	fmt.Println(maps.Collect(Of("a", "b").Difference(k)))
@@ -59,6 +19,34 @@ func ExampleMapSet_DifferenceWith() {
 	s.DifferenceWith(Seq("b", "c"))
 	fmt.Println(s)
 	// Output: map[a:{}]
+}
+
+func ExampleMapSet_Equal() {
+	k := Seq("b", "a", "b")
+	fmt.Println(Of("a", "b").Equal(k), Of("a").Equal(k))
+	// Output: true false
+}
+
+func ExampleMapSet_Intersection() {
+	m := MapSet[string, int]{"a": 0, "b": 1}
+	s := Seq("b", "c")
+	for key, value := range m.Intersection(s) {
+		fmt.Println(key, value)
+	}
+	// Output: b 1
+}
+
+func ExampleMapSet_IntersectionWith() {
+	s := Of("a", "b", "c")
+	s.IntersectionWith(Seq("b", "c", "d"))
+	fmt.Println(s)
+	// Output: map[b:{} c:{}]
+}
+
+func ExampleMapSet_Intersects() {
+	k := Seq("b", "a", "b")
+	fmt.Println(Of("c").Intersects(k), Of("a").Intersects(k))
+	// Output: false true
 }
 
 func ExampleMapSet_SymmetricDifference() {
@@ -80,8 +68,20 @@ func ExampleMapSet_UnionWith() {
 	// Output: map[a:0 b:2 c:3]
 }
 
+func ExampleMapSet_IntersectionCount() {
+	s, k := Of("a", "b"), Of("b", "c", "d")
+	fmt.Println(s.IntersectionCount(maps.Keys(k)))
+	// Output: 1
+}
+
 func ExampleMapSet_Overlap() {
 	s, k := Of("a", "b", "c"), []string{"b", "c", "d"}
 	fmt.Println(s.Overlap(slices.Values(k)))
 	// Output: 1 2 1
+}
+
+func ExampleMapSet_SubsetOf() {
+	k := Seq("b", "a", "b")
+	fmt.Println(Of("a").SubsetOf(k), Of("a", "c").SubsetOf(k))
+	// Output: true false
 }
