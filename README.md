@@ -27,8 +27,6 @@ So `iterset` is built around generic maps with `any` value type. Inspired by [Py
 * `map[K]V` with any value type (no copy)
 * `iter.Seq{2}` as first-class input to set algebra (lazy evaluation)
 
-Binary `Intersection` and `Difference` return iterators instead of a new set. Materialize with `Collect(Keys(...))` when a set is needed. `Union` and `SymmetricDifference` return a new map.
-
 Map builtins and [maps](https://pkg.go.dev/maps) cover the rest of the standard surface: use `len`, `clear`, `maps.Clone`, and `maps.Keys` (or `range`) instead of `Len`, `Clear`, `Clone`, and `All`. `String` is also omitted; `fmt` prints the underlying map.
 
 ## Usage

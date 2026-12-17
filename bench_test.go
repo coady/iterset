@@ -27,8 +27,7 @@ func setup(b *testing.B) (MapSet[int, struct{}], iter.Seq[int]) {
 func BenchmarkMapSet_Difference(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
-		for range s.Difference(k) {
-		}
+		s.Difference(k)
 	}
 }
 

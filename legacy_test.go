@@ -10,7 +10,7 @@ import (
 
 func ExampleMapSet_Difference() {
 	k := Seq("b", "c")
-	fmt.Println(maps.Collect(Of("a", "b").Difference(k)))
+	fmt.Println(Of("a", "b").Difference(k))
 	// Output: map[a:{}]
 }
 

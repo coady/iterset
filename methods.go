@@ -8,7 +8,7 @@ import (
 	"slices"
 )
 
-// Difference returns the key-value pairs which are not present in the keys.
+// Difference returns a map of key-value pairs which are not present in the keys.
 //
 // Related:
 //   - [MapSet.DifferenceWith] to modify in-place
@@ -18,18 +18,21 @@ import (
 // Performance:
 //   - time: O(m+k) if seq
 //   - time: O(m) if map
-//   - space: O(min(m,k)) if seq
-func (m MapSet[K, V]) Difference[S iter.Seq[K] | MapSet[K, V]](keys S) (it iter.Seq2[K, V]) {
+//   - space: O(m)
+func (m MapSet[K, V]) Difference[S iter.Seq[K] | MapSet[K, V]](keys S) (s MapSet[K, V]) {
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
-		it = m.difference(keys)
+		s = m.clone()
+		s.differenceWith(keys)
 	case MapSet[K, V]:
-		if len(keys) == 0 {
-			return maps.All(m)
+		s = make(MapSet[K, V], len(m)-len(keys))
+		for key, value := range m {
+			if !keys.Contains(key) {
+				s[key] = value
+			}
 		}
-		it = m.filter(keys.Missing)
 	}
-	return it
+	return s
 }
 
 // DifferenceWith removes keys present in keys.
@@ -153,7 +156,7 @@ func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | iter.Seq2[K, V] | MapS
 		s = maps.Collect(keys)
 	case MapSet[K, V]:
 		if len(keys) == 0 {
-			return maps.Clone(m)
+			return m.clone()
 		}
 		s = maps.Clone(keys)
 	}
@@ -172,10 +175,7 @@ func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | iter.Seq2[K, V] | MapS
 //   - time: Θ(m+k)
 //   - space: Ω(max(m, k))..O(m+k)
 func (m MapSet[K, V]) Union[S iter.Seq[K] | iter.Seq2[K, V] | MapSet[K, V]](keys S) MapSet[K, V] {
-	m = maps.Clone(m)
-	if m == nil {
-		m = map[K]V{}
-	}
+	m = m.clone()
 	m.UnionWith(keys)
 	return m
 }

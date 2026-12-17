@@ -12,8 +12,8 @@ import (
 func ExampleMapSet_Difference() {
 	s := Of("a", "b")
 	k := []string{"b", "c"}
-	fmt.Println(maps.Collect(s.Difference(slices.Values(k))))
-	fmt.Println(maps.Collect(s.Difference(Of(k...))), maps.Collect(s.Difference(Set[string]{})))
+	fmt.Println(s.Difference(slices.Values(k)))
+	fmt.Println(s.Difference(Of(k...)), s.Difference(Set[string]{}))
 	// Output:
 	// map[a:{}]
 	// map[a:{}] map[a:{} b:{}]
@@ -123,8 +123,8 @@ func ExampleMapSet_SubsetOf() {
 }
 
 func TestDifference(t *testing.T) {
-	s := Of("a", "b")
-	if s.SymmetricDifference(Set[string](nil)) == nil {
+	var s Set[string]
+	if s.SymmetricDifference(s) == nil {
 		t.Error("should not be nil")
 	}
 }

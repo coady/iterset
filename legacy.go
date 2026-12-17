@@ -7,7 +7,7 @@ import (
 	"maps"
 )
 
-// Difference returns the key-value pairs which are not present in the keys.
+// Difference returns a map of key-value pairs which are not present in the keys.
 //
 // Related:
 //   - [MapSet.DifferenceWith] to modify in-place
@@ -16,9 +16,11 @@ import (
 //
 // Performance:
 //   - time:  O(m+k)
-//   - space: O(min(m,k))
-func (m MapSet[K, V]) Difference(keys iter.Seq[K]) iter.Seq2[K, V] {
-	return m.difference(keys)
+//   - space: O(m)
+func (m MapSet[K, V]) Difference(keys iter.Seq[K]) MapSet[K, V] {
+	m = m.clone()
+	m.differenceWith(keys)
+	return m
 }
 
 // DifferenceWith removes keys present in keys.
@@ -100,10 +102,7 @@ func (m MapSet[K, V]) SymmetricDifference(seq iter.Seq2[K, V]) MapSet[K, V] {
 //   - time: Θ(m+k)
 //   - space: Ω(max(m, k))..O(m+k)
 func (m MapSet[K, V]) Union(seq iter.Seq2[K, V]) MapSet[K, V] {
-	m = maps.Clone(m)
-	if m == nil {
-		m = map[K]V{}
-	}
+	m = m.clone()
 	maps.Insert(m, seq)
 	return m
 }

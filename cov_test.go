@@ -25,12 +25,6 @@ func TestBreak(t *testing.T) {
 	for range Of("a").Intersection(k) {
 		break
 	}
-	for range Of("a", "b").Difference(k) {
-		break
-	}
-	for range Of("b").Difference(k) {
-		break
-	}
 	for range SortedUnion(k, Seq[string]()) {
 		break
 	}
@@ -92,5 +86,4 @@ func TestMulti(t *testing.T) {
 	assertMulti(t, Keys(UniqueBy(k, strings.ToLower)))
 	assertMulti(t, Keys(Compact(k)))
 	assertMulti(t, Keys(CompactBy(k, strings.ToLower)))
-	assertMulti(t, Keys(Of("b").Difference(k)))
 }
