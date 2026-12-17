@@ -7,10 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 * `Set` is a type instead of aliased constructor `Of`
 * `Collect{Default}` distinguishes value type
-* `{Symmetric}Difference` returns a map
+* `{Symmetric}Difference` and `Intersection` return a map
 * `IntersectionWith` restricts input
+* `ReverseDifference` renamed `Absent`
 
 ### Added
+* `Present` replaces `Intersection` sequence
 * `Seq`
 
 ## [0.7.0](https://github.com/coady/iterset/releases/tag/v0.7.0) - 2026-11-11

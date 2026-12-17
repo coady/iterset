@@ -172,7 +172,7 @@ func Intersects[K comparable, S iter.Seq[K] | []K](keys iter.Seq[K], seq S) bool
 // Duplicates are matched one-to-one.
 //
 // Related:
-//   - [MapSet.Intersection] if the sequence was a map
+//   - [MapSet.Present] if the sequence was a map
 //   - [SortedIntersection] if sequences are sorted
 //
 // Performance:
@@ -203,7 +203,7 @@ func Intersection[K comparable, S iter.Seq[K] | []K](keys iter.Seq[K], seq S) it
 // Difference returns the ordered keys which are not present in the other sequence.
 //
 // Related:
-//   - [MapSet.ReverseDifference] if the sequence was a map
+//   - [MapSet.Absent] if the sequence was a map
 //   - [SortedDifference] if sequences are sorted
 //
 // Performance:

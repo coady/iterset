@@ -44,16 +44,14 @@ func ExampleMapSet_Equal() {
 
 func ExampleMapSet_Intersection() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
-	s := Seq("b", "c", "d")
-	for key, value := range m.Intersection(s) {
-		fmt.Println(key, value)
-	}
-	fmt.Println(maps.Collect(m.Intersection(Count(s))))
-	fmt.Println(maps.Collect(Count(s).Intersection(m)))
+	s := Seq("b", "c", "d", "b")
+	fmt.Println(m.Intersection(s))
+	fmt.Println(m.Intersection(Count(s)))
+	fmt.Println(Count(s).Intersection(m))
 	// Output:
-	// b 1
 	// map[b:1]
 	// map[b:1]
+	// map[b:2]
 }
 
 func ExampleMapSet_Intersects() {

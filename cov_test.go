@@ -22,9 +22,6 @@ func TestBreak(t *testing.T) {
 	for range CompactBy(k, strings.TrimSpace) {
 		break
 	}
-	for range Of("a").Intersection(k) {
-		break
-	}
 	for range SortedUnion(k, Seq[string]()) {
 		break
 	}
@@ -40,15 +37,13 @@ func TestBreak(t *testing.T) {
 	for range GoIter(context.Background(), Seq("", ""), 0) {
 		break
 	}
-	for range Of("a").filter(func(string) bool { return true }) {
-		break
-	}
 }
 
 func TestExit(t *testing.T) {
 	k := Seq("a", "A")
 	for range Intersection(k, Seq[string]()) {
 	}
+	Of("a").Intersection(k)
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
 	for c := range goChan(ctx, k, 1) {
@@ -61,10 +56,10 @@ func TestEmpty(t *testing.T) {
 	if m.Union(maps.All(m)) == nil {
 		t.Error("should not be nil")
 	}
-	for range m.Intersection(maps.Keys(m)) {
+	for range m.Absent(maps.Keys(m)) {
 		t.Error("should be empty")
 	}
-	for range m.ReverseDifference(maps.Keys(m)) {
+	for range m.Present(maps.Keys(m)) {
 		t.Error("should be empty")
 	}
 	m.DifferenceWith(Seq(""))

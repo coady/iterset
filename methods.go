@@ -12,7 +12,7 @@ import (
 //
 // Related:
 //   - [MapSet.DifferenceWith] to modify in-place
-//   - [MapSet.ReverseDifference] with [maps.Keys] for maps with different value types
+//   - [MapSet.Absent] to retain sequence order
 //   - [Difference] if the receiver was not a map
 //
 // Performance:
@@ -83,25 +83,32 @@ func (m MapSet[K, V]) Equal[S iter.Seq[K] | []K | MapSet[K, V]](keys S) bool {
 	return m.equal(it)
 }
 
-// Intersection returns the ordered key-value pairs which are present in both.
+// Intersection returns a map of key-value pairs which are present in both.
 // Use [maps.Keys] on the smaller of maps with different value types.
 //
 // Related:
 //   - [MapSet.IntersectionWith] to modify in-place
+//   - [MapSet.Present] to retain sequence order
 //
 // Performance:
 //   - time: O(k) if seq
 //   - time: O(min(m, k)) if map
-func (m MapSet[K, V]) Intersection[S iter.Seq[K] | MapSet[K, V]](keys S) iter.Seq2[K, V] {
+func (m MapSet[K, V]) Intersection[S iter.Seq[K] | MapSet[K, V]](keys S) MapSet[K, V] {
 	var it iter.Seq[K]
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
 		it = keys
 	case MapSet[K, V]:
-		if len(m) < len(keys) {
-			return m.filter(keys.Contains)
-		}
 		it = maps.Keys(keys)
+		if len(m) < len(keys) {
+			s := MapSet[K, V]{}
+			for key, value := range m {
+				if keys.Contains(key) {
+					s[key] = value
+				}
+			}
+			return s
+		}
 	}
 	return m.intersection(it)
 }

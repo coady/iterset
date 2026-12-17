@@ -23,9 +23,10 @@ So `iterset` is built around generic maps with `any` value type. Inspired by [Py
 * Iterators are lazily evaluated, inherently supporting early exits.
 
 ## Compatibility
-[collection/set](https://pkg.go.dev/golang.org/x/exp/collection/set) is accepted and published (`map[E]struct{}`). `iterset` provides a compatible interface where possible, while keeping:
+[collection/set](https://pkg.go.dev/golang.org/x/exp/collection/set) is accepted and published (`map[E]struct{}`). `iterset` provides a compatible interface, while keeping:
 * `map[K]V` with any value type (no copy)
-* `iter.Seq{2}` as first-class input to set algebra (lazy evaluation)
+* `iter.Seq{2}` as first-class input to set algebra (no copy)
+* `iter.Seq` optional output (lazy evaluation and ordering)
 
 Map builtins and [maps](https://pkg.go.dev/maps) cover the rest of the standard surface: use `len`, `clear`, `maps.Clone`, and `maps.Keys` (or `range`) instead of `Len`, `Clear`, `Clone`, and `All`. `String` is also omitted; `fmt` prints the underlying map.
 
@@ -50,21 +51,23 @@ There are constructors for all common use cases.
 
 ### Methods
 Methods support iterators, compatible with `slices.Values` and `maps.Keys`. Implementations are asymptotically optimal, and exit early where relevant.
+* `Absent`
+* `ContainsAll`
 * `Difference{With}`
 * `Equal`
 * `Intersection{Count}`
 * `Intersects`
-* `SymmetricDifference{With}`
-* `Union{With}`
-* `ContainsAll`
-* `ReverseDifference`
+* `Overlap`
+* `Present`
 * `SubsetOf`
+* `SymmetricDifference{With}`
 * `Toggle`
+* `Union{With}`
 
 As of Go 1.27, generic methods also accept slices and maps when that adds value: better performance, or compatibility with the standard set interface. Slices and maps may exit early based on size; maps may use an asymptotically better algorithm.
 * `Difference{With}`
 * `Equal`
-* `Intersection{Count,With}`
+* `Intersection{Count}`
 * `Intersects`
 * `SymmetricDifference`
 * `Union{With}`

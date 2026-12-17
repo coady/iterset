@@ -61,8 +61,8 @@ func Example_intersection() {
 
 	// Using an intersect method would also copy `keys`, and lose ordering.
 	// Whereas `iterset` methods have in-lined logic with zero copying and lazy iteration.
-	for key, value := range Cast(data).Intersection(slices.Values(keys)) {
-		fmt.Println(key, value)
+	for key := range Cast(data).Present(slices.Values(keys)) {
+		fmt.Println(key, data[key])
 	}
 	// Output:
 	// c 2
@@ -74,7 +74,7 @@ func Example_intersection() {
 }
 
 // Does one slice contain all elements of another?
-func Example_containsAll() {
+func Example_superset() {
 	left, right := []string{"a", "b", "c"}, []string{"b", "c", "d"}
 
 	// With no sets.
@@ -268,16 +268,22 @@ func ExampleReduce() {
 	// Output: map[a:4 b:2]
 }
 
+func ExampleMapSet_Absent() {
+	k := Seq("b", "c")
+	fmt.Println(slices.Collect(Of("a", "b").Absent(k)))
+	// Output: [c]
+}
+
 func ExampleMapSet_ContainsAll() {
 	k := Seq("b", "a", "b")
 	fmt.Println(Of("a", "b").ContainsAll(k), Of("a").ContainsAll(k))
 	// Output: true false
 }
 
-func ExampleMapSet_ReverseDifference() {
+func ExampleMapSet_Present() {
 	k := Seq("b", "c")
-	fmt.Println(slices.Collect(Of("a", "b").ReverseDifference(k)))
-	// Output: [c]
+	fmt.Println(slices.Collect(Of("a", "b").Present(k)))
+	// Output: [b]
 }
 
 func ExampleMapSet_Toggle() {

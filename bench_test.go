@@ -102,8 +102,7 @@ func BenchmarkEqualCountsSlice(b *testing.B) {
 func BenchmarkMapSet_Intersection(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
-		for range s.Intersection(k) {
-		}
+		s.Intersection(k)
 	}
 }
 
@@ -161,6 +160,14 @@ func BenchmarkMapSet_SymmetricDifference(b *testing.B) {
 	}
 }
 
+func BenchmarkMapSet_Absent(b *testing.B) {
+	s, k := setup(b)
+	for b.Loop() {
+		for range s.Absent(k) {
+		}
+	}
+}
+
 func BenchmarkMapSet_ContainsAll(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
@@ -168,18 +175,18 @@ func BenchmarkMapSet_ContainsAll(b *testing.B) {
 	}
 }
 
-func BenchmarkMapSet_ReverseDifference(b *testing.B) {
-	s, k := setup(b)
-	for b.Loop() {
-		for range s.ReverseDifference(k) {
-		}
-	}
-}
-
 func BenchmarkMapSet_Overlap(b *testing.B) {
 	s, k := setup(b)
 	for b.Loop() {
 		s.Overlap(k)
+	}
+}
+
+func BenchmarkMapSet_Present(b *testing.B) {
+	s, k := setup(b)
+	for b.Loop() {
+		for range s.Present(k) {
+		}
 	}
 }
 

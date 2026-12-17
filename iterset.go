@@ -60,28 +60,18 @@ func (m MapSet[K, V]) equal(keys iter.Seq[K]) bool {
 	return superset && len(m) == len(s)
 }
 
-func (m MapSet[K, V]) filter(f func(K) bool) iter.Seq2[K, V] {
-	return func(yield func(K, V) bool) {
-		for key, value := range m {
-			if f(key) && !yield(key, value) {
-				return
-			}
+func (m MapSet[K, V]) intersection(keys iter.Seq[K]) MapSet[K, V] {
+	s := MapSet[K, V]{}
+	for key := range keys {
+		value, ok := m[key]
+		if ok {
+			s[key] = value
+		}
+		if len(m) == len(s) {
+			break
 		}
 	}
-}
-
-func (m MapSet[K, V]) intersection(keys iter.Seq[K]) iter.Seq2[K, V] {
-	if len(m) == 0 {
-		return maps.All(m)
-	}
-	return func(yield func(K, V) bool) {
-		for key := range keys {
-			value, ok := m[key]
-			if ok && !yield(key, value) {
-				return
-			}
-		}
-	}
+	return s
 }
 
 func intersectionWith[K comparable, V1, V2 any](m MapSet[K, V1], keys MapSet[K, V2]) {
@@ -339,6 +329,20 @@ func Reduce[K comparable, V any](seq iter.Seq2[K, V], f func(V, V) V) MapSet[K, 
 
 // additional methods
 
+// Absent returns the ordered keys which are not present in the map.
+// Also known as the relative complement.
+//
+// Performance:
+//   - time: O(k)
+func (m MapSet[K, V]) Absent(keys iter.Seq[K]) iter.Seq[K] {
+	if len(m) == 0 {
+		return keys
+	}
+	return func(yield func(K) bool) {
+		keys(func(key K) bool { return m.Contains(key) || yield(key) })
+	}
+}
+
 // ContainsAll returns whether all keys are present.
 //
 // Related:
@@ -350,17 +354,17 @@ func (m MapSet[K, V]) ContainsAll(keys iter.Seq[K]) bool {
 	return allFunc(keys, m.Contains)
 }
 
-// ReverseDifference returns the ordered keys which are not present in the map.
-// Also known as the relative complement.
+// Present returns the ordered keys which are present in the map.
+// Also known as intersection.
 //
 // Performance:
 //   - time: O(k)
-func (m MapSet[K, V]) ReverseDifference(keys iter.Seq[K]) iter.Seq[K] {
+func (m MapSet[K, V]) Present(keys iter.Seq[K]) iter.Seq[K] {
 	if len(m) == 0 {
-		return keys
+		return func(func(K) bool) {}
 	}
 	return func(yield func(K) bool) {
-		keys(func(key K) bool { return m.Contains(key) || yield(key) })
+		keys(func(key K) bool { return !m.Contains(key) || yield(key) })
 	}
 }
 

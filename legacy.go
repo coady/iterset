@@ -11,7 +11,7 @@ import (
 //
 // Related:
 //   - [MapSet.DifferenceWith] to modify in-place
-//   - [MapSet.ReverseDifference] if the keys were a map
+//   - [MapSet.Absent] to retain sequence order
 //   - [Difference] if the receiver was not a map
 //
 // Performance:
@@ -44,15 +44,16 @@ func (m MapSet[K, V]) Equal(keys iter.Seq[K]) bool {
 	return m.equal(keys)
 }
 
-// Intersection returns the ordered key-value pairs which are present in both.
+// Intersection returns a map of key-value pairs which are present in both.
 // Use [maps.Keys] on the smaller of two maps.
 //
 // Related:
 //   - [MapSet.IntersectionWith] to modify in-place
+//   - [MapSet.Present] to retain sequence order
 //
 // Performance:
 //   - time: O(k)
-func (m MapSet[K, V]) Intersection(keys iter.Seq[K]) iter.Seq2[K, V] {
+func (m MapSet[K, V]) Intersection(keys iter.Seq[K]) MapSet[K, V] {
 	return m.intersection(keys)
 }
 
