@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * `{Symmetric}Difference` and `Intersection` return a map
 * `IntersectionWith` restricts input
 * `ReverseDifference` renamed `Absent`
+* Generic methods accept `Set`
 
 ### Added
 * `Present` replaces `Intersection` sequence

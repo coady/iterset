@@ -64,7 +64,7 @@ Methods support iterators, compatible with `slices.Values` and `maps.Keys`. Impl
 * `Toggle`
 * `Union{With}`
 
-As of Go 1.27, generic methods also accept slices and maps when that adds value: better performance, or compatibility with the standard set interface. Slices and maps may exit early based on size; maps may use an asymptotically better algorithm.
+As of Go 1.27, generic methods also accept slices, maps, and `Set` values when that adds value: better performance, or compatibility with the standard set interface. Slices and maps may exit early based on size; maps may use an asymptotically better algorithm.
 * `Difference{With}`
 * `Equal`
 * `Intersection{Count}`
