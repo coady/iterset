@@ -9,6 +9,20 @@ import (
 	"testing"
 )
 
+func Example() {
+	data := map[string]int{"a": 0, "b": 1, "c": 2}
+	keys := []string{"d", "c", "b"}
+
+	// typical set library: two copies, drops values
+	fmt.Println(Collect(maps.Keys(data)).Intersection(Of(keys...)))
+
+	// iterset: no copies, retains values
+	fmt.Println(Cast(data).Intersection(slices.Values(keys)))
+	// Output:
+	// map[b:{} c:{}]
+	// map[b:1 c:2]
+}
+
 func ExampleMapSet_Difference() {
 	s := Of("a", "b")
 	k := []string{"b", "c"}

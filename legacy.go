@@ -156,5 +156,5 @@ func (m MapSet[K, V]) Overlap(keys iter.Seq[K]) (int, int, int) {
 //   - time: O(k)
 //   - space: O(min(m, k))
 func (m MapSet[K, V]) SubsetOf(keys iter.Seq[K]) bool {
-	return len(m) == len(m.intersectionSet(keys))
+	return m.subsetOf(keys)
 }

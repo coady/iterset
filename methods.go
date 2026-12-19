@@ -167,9 +167,9 @@ func (m MapSet[K, V]) Intersects[S iter.Seq[K] | MapSet[K, V] | Set[K]](keys S) 
 
 func (m MapSet[K, V]) intersectsMap[V2 any](keys MapSet[K, V2]) bool {
 	if len(m) < len(keys) {
-		return len(m) > 0 && !allFunc(maps.Keys(m), keys.Missing)
+		return !allFunc(maps.Keys(m), keys.Missing)
 	}
-	return len(keys) > 0 && !allFunc(maps.Keys(keys), m.Missing)
+	return !allFunc(maps.Keys(keys), m.Missing)
 }
 
 // SymmetricDifference returns keys which are not in both.
@@ -321,5 +321,5 @@ func (m MapSet[K, V]) SubsetOf[S iter.Seq[K] | []K | MapSet[K, V] | Set[K]](keys
 	case Set[K]:
 		return len(m) <= len(keys) && keys.ContainsAll(maps.Keys(m))
 	}
-	return len(m) == len(m.intersectionSet(it))
+	return m.subsetOf(it)
 }

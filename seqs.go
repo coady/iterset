@@ -31,10 +31,9 @@ func sized[K comparable, V, E any, I iterable[E]](it I) MapSet[K, V] {
 }
 
 func pull[V any, I iterable[V]](it I) (next func() (V, bool), stop func()) {
-	stop = func() {}
 	switch it := any(it).(type) {
 	case iter.Seq[V]:
-		next, stop = iter.Pull(it)
+		return iter.Pull(it)
 	case []V:
 		i := 0
 		var zero V
@@ -47,7 +46,7 @@ func pull[V any, I iterable[V]](it I) (next func() (V, bool), stop func()) {
 			return value, true
 		}
 	}
-	return next, stop
+	return next, func() {}
 }
 
 type zipSource struct {
@@ -238,11 +237,7 @@ func Difference[K comparable, S iter.Seq[K] | []K](keys iter.Seq[K], seq S) iter
 func Unique[K comparable](keys iter.Seq[K]) iter.Seq[K] {
 	return func(yield func(K) bool) {
 		s := Set[K]{}
-		for key := range keys {
-			if s.Insert(key) && !yield(key) {
-				return
-			}
-		}
+		keys(func(key K) bool { return !s.Insert(key) || yield(key) })
 	}
 }
 
@@ -371,7 +366,11 @@ func Max[K any, V cmp.Ordered](seq iter.Seq2[K, V]) []K {
 	return minFunc(seq, func(a, b V) bool { return cmp.Less(b, a) })
 }
 
-// IsEmpty returns whether there are no values in a sequence.
+// IsEmpty returns whether a sequence yields no values.
+// Iteration stops at the first value.
+//
+// Related:
+//   - [Size] to count values
 func IsEmpty[V any](seq iter.Seq[V]) bool {
 	for range seq {
 		return false
@@ -380,6 +379,10 @@ func IsEmpty[V any](seq iter.Seq[V]) bool {
 }
 
 // Size returns the number of values in a sequence.
+// The sequence is fully consumed.
+//
+// Related:
+//   - [IsEmpty] when only emptiness matters
 func Size[V any](seq iter.Seq[V]) int {
 	count := 0
 	for range seq {
@@ -389,6 +392,10 @@ func Size[V any](seq iter.Seq[V]) int {
 }
 
 // Seq returns a sequence from variadic values.
+// Equivalent to [slices.Values].
+//
+// Related:
+//   - [Of] to collect a set
 func Seq[V any](values ...V) iter.Seq[V] {
 	return slices.Values(values)
 }
@@ -442,6 +449,9 @@ func sortedUnionFunc[V any, S iterable[V]](
 // SortedIntersection returns the intersection of sorted keys.
 // Duplicates are matched one-to-one.
 //
+// Related:
+//   - [Intersection] if sequences are unsorted
+//
 // Performance:
 //   - time: O(k)
 func SortedIntersection[K cmp.Ordered, S iter.Seq[K] | []K](keys iter.Seq[K], seq S) iter.Seq[K] {
@@ -473,6 +483,9 @@ func sortedIntersectionFunc[K, V any, S iterable[V]](
 
 // SortedDifference returns the difference of sorted keys.
 // Duplicates are matched one-to-one.
+//
+// Related:
+//   - [Difference] if sequences are unsorted
 //
 // Performance:
 //   - time: O(k)

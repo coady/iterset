@@ -10,9 +10,6 @@ import (
 
 func TestBreak(t *testing.T) {
 	k := Seq("a", "A")
-	for range Unique(k) {
-		break
-	}
 	for range UniqueBy(k, strings.ToLower) {
 		break
 	}

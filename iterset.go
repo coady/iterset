@@ -1,4 +1,4 @@
-// Package iterset is a set library based on maps and iterators.
+// Package iterset provides set operations on maps and iterators.
 package iterset
 
 import (
@@ -25,7 +25,7 @@ func (m MapSet[K, V]) add(key K) {
 	m[key] = value
 }
 
-func (m MapSet[K, V]) intersectionSet(keys iter.Seq[K]) Set[K] {
+func (m MapSet[K, V]) subsetOf(keys iter.Seq[K]) bool {
 	s := Set[K]{}
 	for key := range keys {
 		if m.Contains(key) {
@@ -35,7 +35,7 @@ func (m MapSet[K, V]) intersectionSet(keys iter.Seq[K]) Set[K] {
 			break
 		}
 	}
-	return s
+	return len(m) == len(s)
 }
 
 func (m MapSet[K, V]) intersectionCount(keys iter.Seq[K]) int {
@@ -113,6 +113,7 @@ func (m MapSet[K, V]) overlap(keys iter.Seq[K]) (int, int, int) {
 // [collection/set] interface
 
 // Set is a [MapSet] with empty struct values.
+// Compatible with the published collection/set type (`map[E]struct{}`).
 type Set[K comparable] = MapSet[K, struct{}]
 
 // Collect returns unique keys with an empty struct value.
@@ -244,6 +245,7 @@ func Count[K comparable](keys iter.Seq[K]) MapSet[K, int] {
 }
 
 // Group returns values grouped by keys.
+// Values for each key keep encounter order.
 //
 // Related:
 //   - [GroupBy] for key function
@@ -300,7 +302,8 @@ func IndexBy[K comparable, V any, S iter.Seq[V] | []V](values S, key func(V) K) 
 	return m
 }
 
-// Memoize caches function call.
+// Memoize returns keys mapped to the result of calling f.
+// Each distinct key is evaluated once; later duplicates reuse the stored value.
 func Memoize[K comparable, V any, S iter.Seq[K] | []K](keys S, f func(K) V) MapSet[K, V] {
 	m := sized[K, V, K](keys)
 	for key := range sequence[K](keys) {
@@ -332,6 +335,10 @@ func Reduce[K comparable, V any](seq iter.Seq2[K, V], f func(V, V) V) MapSet[K, 
 // Absent returns the ordered keys which are not present in the map.
 // Also known as the relative complement.
 //
+// Related:
+//   - [MapSet.Difference] for reversed arguments
+//   - [Difference] if the receiver was not a map
+//
 // Performance:
 //   - time: O(k)
 func (m MapSet[K, V]) Absent(keys iter.Seq[K]) iter.Seq[K] {
@@ -356,6 +363,10 @@ func (m MapSet[K, V]) ContainsAll(keys iter.Seq[K]) bool {
 
 // Present returns the ordered keys which are present in the map.
 // Also known as intersection.
+//
+// Related:
+//   - [MapSet.Intersection] to collect a map of receiver pairs
+//   - [Intersection] if neither input is a map
 //
 // Performance:
 //   - time: O(k)
