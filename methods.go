@@ -19,7 +19,7 @@ import (
 //   - time: O(m+k) if seq
 //   - time: O(m) if map
 //   - space: O(m)
-func (m MapSet[K, V]) Difference[S iter.Seq[K] | MapSet[K, V] | Set[K]](keys S) (s MapSet[K, V]) {
+func (m MapSet[K, V]) Difference[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct{}]](keys S) (s MapSet[K, V]) {
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
 		s = m.clone()
@@ -51,7 +51,7 @@ func (m MapSet[K, V]) differenceMap[V2 any](keys MapSet[K, V2]) MapSet[K, V] {
 // Performance:
 //   - time: O(k) if seq
 //   - time: O(min(m, k)) if map
-func (m MapSet[K, V]) DifferenceWith[S iter.Seq[K] | MapSet[K, V] | Set[K]](keys S) {
+func (m MapSet[K, V]) DifferenceWith[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct{}]](keys S) {
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
 		m.differenceWith(keys)
@@ -80,7 +80,7 @@ func (m MapSet[K, V]) differenceWithMap[V2 any](keys MapSet[K, V2]) {
 //   - time: O(k) if seq or slice
 //   - time: O(min(m, k)) if map
 //   - space: O(min(m, k)) if seq or slice
-func (m MapSet[K, V]) Equal[S iter.Seq[K] | []K | MapSet[K, V] | Set[K]](keys S) bool {
+func (m MapSet[K, V]) Equal[S iter.Seq[K] | []K | MapSet[K, V] | MapSet[K, struct{}]](keys S) bool {
 	var it iter.Seq[K]
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
@@ -108,7 +108,7 @@ func (m MapSet[K, V]) Equal[S iter.Seq[K] | []K | MapSet[K, V] | Set[K]](keys S)
 // Performance:
 //   - time: O(k) if seq
 //   - time: O(min(m, k)) if map
-func (m MapSet[K, V]) Intersection[S iter.Seq[K] | MapSet[K, V] | Set[K]](keys S) MapSet[K, V] {
+func (m MapSet[K, V]) Intersection[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct{}]](keys S) MapSet[K, V] {
 	var it iter.Seq[K]
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
@@ -152,7 +152,7 @@ func (m MapSet[K, V]) IntersectionWith[V2 any](keys map[K]V2) {
 // Performance:
 //   - time: O(k) if seq
 //   - time: O(min(m, k)) if map
-func (m MapSet[K, V]) Intersects[S iter.Seq[K] | MapSet[K, V] | Set[K]](keys S) bool {
+func (m MapSet[K, V]) Intersects[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct{}]](keys S) bool {
 	var it iter.Seq[K]
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
@@ -247,7 +247,7 @@ func (m MapSet[K, V]) UnionWith[S iter.Seq[K] | iter.Seq2[K, V] | MapSet[K, V]](
 // Performance:
 //   - time: O(k) if seq
 //   - time: O(min(m, k)) if map
-func (m MapSet[K, V]) IntersectionCount[S iter.Seq[K] | MapSet[K, V] | Set[K]](keys S) int {
+func (m MapSet[K, V]) IntersectionCount[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct{}]](keys S) int {
 	var it iter.Seq[K]
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
@@ -282,7 +282,7 @@ func (m MapSet[K, V]) intersectionCountMap[V2 any](keys MapSet[K, V2]) int {
 //   - time: Θ(k) if seq
 //   - time: O(min(m, k)) if map
 //   - space: Θ(k) if seq
-func (m MapSet[K, V]) Overlap[S iter.Seq[K] | MapSet[K, V] | Set[K]](keys S) (left, both, right int) {
+func (m MapSet[K, V]) Overlap[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct{}]](keys S) (left, both, right int) {
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
 		_, both, right = m.overlap(keys)
@@ -306,7 +306,7 @@ func (m MapSet[K, V]) Overlap[S iter.Seq[K] | MapSet[K, V] | Set[K]](keys S) (le
 //   - time: O(k) if seq or slice
 //   - time: O(min(m, k)) if map
 //   - space: O(min(m, k)) if seq or slice
-func (m MapSet[K, V]) SubsetOf[S iter.Seq[K] | []K | MapSet[K, V] | Set[K]](keys S) bool {
+func (m MapSet[K, V]) SubsetOf[S iter.Seq[K] | []K | MapSet[K, V] | MapSet[K, struct{}]](keys S) bool {
 	var it iter.Seq[K]
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
