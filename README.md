@@ -99,7 +99,7 @@ Includes general sequence utilities which complement the set operations. These a
 Iterators avoid eager collection and preserve early exits. They are only [single-use](https://pkg.go.dev/iter#hdr-Single_Use_Iterators) if their input was.
 
 ## Installation
-No dependencies. Go >=1.25 required; at least the past two Go releases supported.
+No dependencies. Go >=1.26 required.
 
 ```console
 go get github.com/coady/iterset
