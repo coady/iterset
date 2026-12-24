@@ -49,18 +49,18 @@ func TestExit(t *testing.T) {
 }
 
 func TestEmpty(t *testing.T) {
-	var m MapSet[string, struct{}]
-	if m.Union(maps.All(m)) == nil {
+	var s Set[string]
+	if s.Union(maps.All(s)) == nil {
 		t.Error("should not be nil")
 	}
-	for range m.Absent(maps.Keys(m)) {
+	for range s.Absent(maps.Keys(s)) {
 		t.Error("should be empty")
 	}
-	for range m.Present(maps.Keys(m)) {
+	for range s.Present(maps.Keys(s)) {
 		t.Error("should be empty")
 	}
-	m.DifferenceWith(Seq(""))
-	m.IntersectionCount(Seq[string]())
+	s.DifferenceWith(Seq(""))
+	s.IntersectionCount(Seq[string]())
 }
 
 func assertMulti[K any](t *testing.T, seq iter.Seq[K]) {

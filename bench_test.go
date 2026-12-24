@@ -12,7 +12,7 @@ const size = 100_000
 
 func identity[V any](v V) V { return v }
 
-func setup(b *testing.B) (MapSet[int, struct{}], iter.Seq[int]) {
+func setup(b *testing.B) (Set[int], iter.Seq[int]) {
 	s := Set[int]{}
 	for range size / 4 {
 		s.Insert(rand.Intn(size))
