@@ -142,7 +142,7 @@ func (m MapSet[K, V]) intersectionMap[V2 any](keys MapSet[K, V2]) MapSet[K, V] {
 //
 // Performance:
 //   - time: O(m)
-func (m MapSet[K, V]) IntersectionWith[V2 any](keys MapSet[K, V2]) {
+func (m MapSet[K, V]) IntersectionWith[V2 any](keys map[K]V2) {
 	intersectionWith(m, keys)
 }
 

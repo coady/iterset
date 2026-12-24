@@ -65,7 +65,7 @@ func (m MapSet[K, V]) Intersection(keys iter.Seq[K]) MapSet[K, V] {
 //
 // Performance:
 //   - time: O(m)
-func (m MapSet[K, V]) IntersectionWith(keys MapSet[K, V]) {
+func (m MapSet[K, V]) IntersectionWith(keys map[K]V) {
 	intersectionWith(m, keys)
 }
 

@@ -200,7 +200,7 @@ func (m MapSet[K, V]) Missing(key K) bool {
 //
 // Performance:
 //   - time: O(k)
-func (m MapSet[K, V]) SymmetricDifferenceWith(keys MapSet[K, V]) {
+func (m MapSet[K, V]) SymmetricDifferenceWith(keys map[K]V) {
 	for key, value := range keys {
 		if !m.Delete(key) {
 			m[key] = value
