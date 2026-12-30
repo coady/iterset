@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * `IntersectionWith` restricts input
 * `ReverseDifference` renamed `Absent`
 * Generic methods accept `Set`
+* Binary map methods optimize for sizes
 
 ### Added
 * `Present` replaces `Intersection` sequence
@@ -29,7 +30,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * `IsSubset` renamed `SubsetOf`
 * `IsSuperset` renamed `ContainsAll`
 * `Union`, `Intersection`, and `Difference` are binary
-* binary methods accept maps in Go >=1.27
+* Binary methods accept maps in Go >=1.27
 
 ### Added
 * `DeleteFunc`

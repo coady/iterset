@@ -90,21 +90,23 @@ func ExampleMapSet_Intersects() {
 func ExampleMapSet_SymmetricDifference() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
 	fmt.Println(m.SymmetricDifference(MapSet[string, int]{"b": 2, "c": 3}))
+	fmt.Println(m.SymmetricDifference(MapSet[string, int]{"c": 3}))
 	fmt.Println(m.SymmetricDifference(maps.All(map[string]int{"c": 4})))
 	fmt.Println(m.SymmetricDifference(Seq("c")))
 	// Output:
 	// map[a:0 c:3]
+	// map[a:0 b:1 c:3]
 	// map[a:0 b:1 c:4]
 	// map[a:0 b:1 c:0]
 }
 
 func ExampleMapSet_Union() {
 	m := MapSet[string, int]{"a": 0, "b": 1}
-	fmt.Println(m.Union(MapSet[string, int]{"b": 2, "c": 3}))
+	fmt.Println(m.Union(MapSet[string, int]{"b": 2, "c": 3, "d": 4}))
 	fmt.Println(m.Union(maps.All(map[string]int{"c": 4})))
 	fmt.Println(m.Union(Seq("c")))
 	// Output:
-	// map[a:0 b:2 c:3]
+	// map[a:0 b:2 c:3 d:4]
 	// map[a:0 b:1 c:4]
 	// map[a:0 b:1 c:0]
 }

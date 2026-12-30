@@ -33,7 +33,12 @@ func (m MapSet[K, V]) Difference[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct
 }
 
 func (m MapSet[K, V]) differenceMap[V2 any](keys MapSet[K, V2]) MapSet[K, V] {
-	s := make(MapSet[K, V], len(m)-len(keys))
+	if len(m) >= len(keys)*2 {
+		s := m.clone()
+		s.differenceWithMap(keys)
+		return s
+	}
+	s := make(MapSet[K, V], len(m))
 	for key, value := range m {
 		if !keys.Contains(key) {
 			s[key] = value
@@ -189,10 +194,11 @@ func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | iter.Seq2[K, V] | MapS
 	case iter.Seq2[K, V]:
 		s = maps.Collect(keys)
 	case MapSet[K, V]:
-		if len(keys) == 0 {
-			return m.clone()
+		if len(m) > len(keys) {
+			s, m = m.clone(), keys
+		} else {
+			s = keys.clone()
 		}
-		s = maps.Clone(keys)
 	}
 	s.SymmetricDifferenceWith(m)
 	return s
@@ -209,6 +215,16 @@ func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | iter.Seq2[K, V] | MapS
 //   - time: Θ(m+k)
 //   - space: Ω(max(m, k))..O(m+k)
 func (m MapSet[K, V]) Union[S iter.Seq[K] | iter.Seq2[K, V] | MapSet[K, V]](keys S) MapSet[K, V] {
+	s, ok := any(keys).(MapSet[K, V])
+	if ok && len(m) < len(s) {
+		s := s.clone()
+		for key, value := range m {
+			if !s.Contains(key) {
+				s[key] = value
+			}
+		}
+		return s
+	}
 	m = m.clone()
 	m.UnionWith(keys)
 	return m
