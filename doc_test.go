@@ -162,6 +162,13 @@ func ExampleOf() {
 	// Output: map[a:{} b:{}]
 }
 
+func ExampleMapSet_Clone() {
+	var s Set[string]
+	s = s.Clone()
+	fmt.Println(s, s == nil)
+	// Output: map[] false
+}
+
 func ExampleMapSet_Contains() {
 	s := Of("b", "a", "b")
 	fmt.Println(s.Contains("a"), s.Contains("c"))

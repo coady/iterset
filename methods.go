@@ -22,7 +22,7 @@ import (
 func (m MapSet[K, V]) Difference[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct{}]](keys S) (s MapSet[K, V]) {
 	switch keys := any(keys).(type) {
 	case iter.Seq[K]:
-		s = m.clone()
+		s = m.Clone()
 		s.differenceWith(keys)
 	case MapSet[K, V]:
 		s = m.differenceMap(keys)
@@ -34,7 +34,7 @@ func (m MapSet[K, V]) Difference[S iter.Seq[K] | MapSet[K, V] | MapSet[K, struct
 
 func (m MapSet[K, V]) differenceMap[V2 any](keys MapSet[K, V2]) MapSet[K, V] {
 	if len(m) >= len(keys)*2 {
-		s := m.clone()
+		s := m.Clone()
 		s.differenceWithMap(keys)
 		return s
 	}
@@ -195,9 +195,9 @@ func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | iter.Seq2[K, V] | MapS
 		s = maps.Collect(keys)
 	case MapSet[K, V]:
 		if len(m) > len(keys) {
-			s, m = m.clone(), keys
+			s, m = m.Clone(), keys
 		} else {
-			s = keys.clone()
+			s = keys.Clone()
 		}
 	}
 	s.SymmetricDifferenceWith(m)
@@ -217,7 +217,7 @@ func (m MapSet[K, V]) SymmetricDifference[S iter.Seq[K] | iter.Seq2[K, V] | MapS
 func (m MapSet[K, V]) Union[S iter.Seq[K] | iter.Seq2[K, V] | MapSet[K, V]](keys S) MapSet[K, V] {
 	s, ok := any(keys).(MapSet[K, V])
 	if ok && len(m) < len(s) {
-		s := s.clone()
+		s := s.Clone()
 		for key, value := range m {
 			if !s.Contains(key) {
 				s[key] = value
@@ -225,7 +225,7 @@ func (m MapSet[K, V]) Union[S iter.Seq[K] | iter.Seq2[K, V] | MapSet[K, V]](keys
 		}
 		return s
 	}
-	m = m.clone()
+	m = m.Clone()
 	m.UnionWith(keys)
 	return m
 }

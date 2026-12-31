@@ -18,7 +18,7 @@ import (
 //   - time:  O(m+k)
 //   - space: O(m)
 func (m MapSet[K, V]) Difference(keys iter.Seq[K]) MapSet[K, V] {
-	m = m.clone()
+	m = m.Clone()
 	m.differenceWith(keys)
 	return m
 }
@@ -103,7 +103,7 @@ func (m MapSet[K, V]) SymmetricDifference(seq iter.Seq2[K, V]) MapSet[K, V] {
 //   - time: Θ(m+k)
 //   - space: Ω(max(m, k))..O(m+k)
 func (m MapSet[K, V]) Union(seq iter.Seq2[K, V]) MapSet[K, V] {
-	m = m.clone()
+	m = m.Clone()
 	maps.Insert(m, seq)
 	return m
 }

@@ -31,7 +31,7 @@ So `iterset` is built around generic maps with `any` value type. Inspired by [Py
 * `iter.Seq{2}` as first-class input to set algebra (no copy)
 * `iter.Seq` optional output (lazy evaluation and ordering)
 
-Map builtins and [maps](https://pkg.go.dev/maps) cover the rest of the standard surface: use `len`, `clear`, `maps.Clone`, and `maps.Keys` (or `range`) instead of `Len`, `Clear`, `Clone`, and `All`. `String` is also omitted; `fmt` prints the underlying map.
+Map builtins and [maps](https://pkg.go.dev/maps) cover the rest of the standard surface: use `len`, `clear`, and `maps.Keys` (or `range`) instead of `Len`, `Clear`, and `All`. `String` is also omitted; `fmt` prints the underlying map.
 
 ## Usage
 ### Types

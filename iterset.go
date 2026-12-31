@@ -82,13 +82,6 @@ func intersectionWith[K comparable, V1, V2 any](m MapSet[K, V1], keys MapSet[K, 
 	}
 }
 
-func (m MapSet[K, V]) clone() MapSet[K, V] {
-	if m == nil {
-		return map[K]V{}
-	}
-	return maps.Clone(m)
-}
-
 func (m MapSet[K, V]) differenceWith(keys iter.Seq[K]) {
 	for key := range keys {
 		delete(m, key)
@@ -134,6 +127,17 @@ func Of[K comparable](keys ...K) Set[K] {
 		s.add(key)
 	}
 	return s
+}
+
+// Clone returns a new non-nil map with the same keys and values.
+//
+// Related:
+//   - [maps.Clone] to preserve a nil map
+func (m MapSet[K, V]) Clone() MapSet[K, V] {
+	if m == nil {
+		return map[K]V{}
+	}
+	return maps.Clone(m)
 }
 
 // Contains returns whether the key is present.
